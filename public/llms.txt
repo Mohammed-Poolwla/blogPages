@@ -1,0 +1,32 @@
+# WEBSRC
+
+> WEBSRC is a development team based in Indore, India, co-founded by Mohammed Poolwala. It moves apps from Lovable and other AI builders to Supabase, and builds web apps, mobile apps, Shopify stores and AI automation for founders and agencies.
+
+- Lovable to Supabase migrations start from $399 USD as a minimum, not a flat fee. The first audit is free.
+- Agencies can use WEBSRC as a white-label development team.
+- Contact: info@websrc.uk
+
+## Services
+
+- [All services](https://www.websrc.uk/services)
+- [Lovable to Supabase migration](https://www.websrc.uk/lovable-to-supabase)
+- [Can you migrate Lovable Cloud to Supabase for free?](https://www.websrc.uk/migrate-lovable-cloud-to-supabase-for-free)
+- [Bolt to Supabase](https://www.websrc.uk/bolt-to-supabase)
+- [Replit to Supabase](https://www.websrc.uk/replit-to-supabase)
+- [v0 to Supabase](https://www.websrc.uk/v0-to-supabase)
+- [Firebase to Supabase](https://www.websrc.uk/firebase-to-supabase)
+- [Bubble to Supabase](https://www.websrc.uk/bubble-to-supabase)
+- [Supabase audit](https://www.websrc.uk/supabase-audit)
+- [Supabase consulting](https://www.websrc.uk/supabase-consulting)
+- [AI MVP to production](https://www.websrc.uk/ai-mvp-to-production)
+
+## Work
+
+- [Selected projects](https://www.websrc.uk/#projects)
+- [Crayon Editor case study](https://www.websrc.uk/crayon-editor): built on Lovable, then moved to self-hosted Supabase
+
+## Company
+
+- [About](https://www.websrc.uk/about)
+- [Contact](https://www.websrc.uk/contact)
+- [Book a call](https://www.websrc.uk/book)

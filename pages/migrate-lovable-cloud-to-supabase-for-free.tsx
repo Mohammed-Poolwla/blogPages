@@ -1,12 +1,28 @@
 import Head from "next/head";
 import Link from "next/link";
 import Layout from "@/components/layout";
+import FaqAccordion, { faqSchema } from "@/components/migration/FaqAccordion";
 import MigrationForm, { WhatsAppAuditCard } from "@/components/migration/MigrationForm";
 
 const PAGE_URL = "https://www.websrc.uk/migrate-lovable-cloud-to-supabase-for-free";
 const TITLE = "Can You Migrate Lovable Cloud to Supabase for Free? (2026) | WEBSRC";
 const DESCRIPTION =
   "Honest answer: Lovable Cloud to Supabase migration tools can be free, but DIY usually costs 27–59 engineering hours. Compare free DIY vs WEBSRC migration from $399. Free audit.";
+
+const faqs = [
+  {
+    question: "Is there a completely free Lovable Cloud to Supabase migration tool?",
+    answer: "DIY using open-source tooling and the Supabase free tier can cost $0 in software fees. The cost is engineering time, typically 27–59 hours. WEBSRC starts with a free audit; paid live-app migration starts from $399 USD as a minimum.",
+  },
+  {
+    question: "Does Supabase have a free tier after migration?",
+    answer: "Yes. Supabase Cloud has a free tier that is enough for many MVPs. You can also self-host Supabase later if you need data sovereignty.",
+  },
+  {
+    question: "What are the risks of a free DIY Lovable to Supabase migration?",
+    answer: "Auth hash export issues, storage URL remapping that breaks images, missing Row Level Security, and data-order mistakes during import. Live apps need rehearsal and a rollback path.",
+  },
+];
 
 export default function MigrateLovableCloudForFreePage() {
   const jsonLd = {
@@ -29,35 +45,7 @@ export default function MigrateLovableCloudForFreePage() {
           "lovable migration cost",
         ],
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "Is there a completely free Lovable Cloud to Supabase migration tool?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "DIY using open-source tooling and the Supabase free tier can cost $0 in software fees. The cost is engineering time, typically 27–59 hours. WEBSRC starts with a free audit; paid live-app migration starts from $399 USD as a minimum.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Does Supabase have a free tier after migration?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Yes. Supabase Cloud has a free tier that is enough for many MVPs. You can also self-host Supabase later if you need data sovereignty.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What are the risks of a free DIY Lovable to Supabase migration?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Auth hash export issues, storage URL remapping that breaks images, missing Row Level Security, and data-order mistakes during import. Live apps need rehearsal and a rollback path.",
-            },
-          },
-        ],
-      },
+      faqSchema(faqs),
     ],
   };
 
@@ -131,6 +119,9 @@ export default function MigrateLovableCloudForFreePage() {
           After a Lovable Cloud migration you can land on official Supabase Cloud (fast, managed) or self-hosted
           Supabase on your own servers (maximum control). Own-your-backend does not require self-hosting on day one.
         </p>
+
+        <h2 className="mb-6 mt-16 heading-sm">Common questions</h2>
+        <FaqAccordion items={faqs} />
 
         <p className="cell mt-12">
           Next step: read the full{" "}

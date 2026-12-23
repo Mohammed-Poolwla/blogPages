@@ -3,7 +3,9 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import Layout from "@/components/layout";
+import FaqAccordion, { faqSchema } from "@/components/migration/FaqAccordion";
 import MigrationForm, { WhatsAppAuditCard } from "@/components/migration/MigrationForm";
+import { generalFaqs } from "@/lib/generalFaqs";
 
 type MediumPost = { title: string; link: string; pubDate?: string };
 
@@ -198,6 +200,12 @@ const HomePage = ({ medium }: { medium: MediumPost[] }) => {
             }),
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({ "@context": "https://schema.org", ...faqSchema(generalFaqs) }),
+          }}
+        />
       </Head>
 
       <section className="band-cyan hero">
@@ -315,6 +323,16 @@ const HomePage = ({ medium }: { medium: MediumPost[] }) => {
           </div>
         </section>
       )}
+
+      <section className="band-mist" id="faq">
+        <div className="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div>
+            <h2 className="heading">Questions people ask first</h2>
+            <Link href="/contact" className="text-link mt-6 inline-block">Ask us something else</Link>
+          </div>
+          <FaqAccordion items={generalFaqs} />
+        </div>
+      </section>
 
       <section className="band-ink" id="audit">
         <div className="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-2">
