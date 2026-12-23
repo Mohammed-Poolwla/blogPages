@@ -41,47 +41,45 @@ export default function BookAppointmentPage() {
         />
       </Head>
 
-      <section className="parallax-hero">
-        <div className="parallax-layer layer-grid" />
-        <div className="parallax-layer layer-glow" />
-        <div className="relative mx-auto max-w-7xl px-6 py-16 sm:py-20">
+      <section className="band-cyan">
+        <div className="wrap py-16 sm:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
-              <p className="text-xs uppercase tracking-[0.28em] text-sky-700">Book appointment</p>
-              <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+              <p className="label">Book appointment</p>
+              <h1 className="mt-3 display">
                 Book a free consultation call
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base text-body sm:text-lg">
                 Pick a live slot on the calendar. 30-minute calls for migration assessments, Supabase
                 audits, consulting, AI apps, automation, and AI MVP launch planning.
               </p>
 
-              <ul className="mt-8 space-y-3 text-sm text-slate-600">
+              <ul className="mt-8 space-y-3 text-base text-body">
                 <li className="flex items-center gap-3">
-                  <CalendarDays className="h-4 w-4 text-cyan-300" aria-hidden />
+                  <CalendarDays className="h-4 w-4 text-link" aria-hidden />
                   Instant booking via Cal.com
                 </li>
                 <li className="flex items-center gap-3">
-                  <Clock className="h-4 w-4 text-cyan-300" aria-hidden />
+                  <Clock className="h-4 w-4 text-link" aria-hidden />
                   Free intro call, no obligation
                 </li>
                 <li className="flex items-center gap-3">
-                  <Video className="h-4 w-4 text-cyan-300" aria-hidden />
+                  <Video className="h-4 w-4 text-link" aria-hidden />
                   Google Meet or Zoom
                 </li>
                 <li className="flex items-center gap-3">
-                  <Shield className="h-4 w-4 text-cyan-300" aria-hidden />
+                  <Shield className="h-4 w-4 text-link" aria-hidden />
                   NDAs available on request
                 </li>
               </ul>
 
-              <p className="mt-8 text-sm text-slate-400">
+              <p className="mt-8 text-base text-body">
                 Prefer email?{" "}
-                <a href="mailto:info@websrc.uk" className="text-sky-700 hover:text-sky-700">
+                <a href="mailto:info@websrc.uk" className="text-link">
                   info@websrc.uk
                 </a>{" "}
                 or use the{" "}
-                <Link href="/contact" className="text-sky-700 hover:text-sky-700">
+                <Link href="/contact" className="text-link">
                   contact form
                 </Link>
                 .

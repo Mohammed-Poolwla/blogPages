@@ -44,38 +44,37 @@ export default function ContactPage() {
         <meta property="og:url" content="https://www.websrc.uk/contact" />
         <meta property="og:type" content="website" />
       </Head>
-      <section className="parallax-hero">
-        <div className="parallax-layer layer-grid" />
-        <div className="relative mx-auto max-w-3xl px-6 py-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-700">Get in touch</p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">Contact WEBSRC</h1>
-          <p className="mt-4 text-lg text-slate-600">
-            Reach out at <a className="font-semibold text-sky-700 hover:text-sky-800" href="mailto:info@websrc.uk">info@websrc.uk</a> or send a message below.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link href="/book" className="btn-primary">
-              Book Appointment
-            </Link>
-            <a
-              href="https://wa.me/918109041335?text=Hi%20WEBSRC%2C%20I%20need%20help%20with%20my%20project."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost-light"
-            >
-              WhatsApp Us
-            </a>
+      <section className="band-cyan">
+        <div className="wrap grid gap-12 py-16 sm:py-24 lg:grid-cols-2">
+          <div>
+            <h1 className="display">Tell us what you need built.</h1>
+            <p className="mt-6 max-w-lg text-lg text-body">
+              Two or three lines are enough. You can also write to{" "}
+              <a className="text-link" href="mailto:info@websrc.uk">info@websrc.uk</a>.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/book" className="btn-primary">Book a call</Link>
+              <a
+                href="https://wa.me/918109041335?text=Hi%20WEBSRC%2C%20I%20need%20help%20with%20my%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost-light"
+              >
+                Message on WhatsApp
+              </a>
+            </div>
           </div>
-          <form className="mt-8 space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-lg shadow-sky-900/5" onSubmit={handleSubmit}>
+          <form className="sheet space-y-5 p-6 sm:p-10" onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-slate-700">Name</label>
+              <label htmlFor="name" className="block font-semibold">Name</label>
               <input id="name" name="name" type="text" autoComplete="name" required className="field-light mt-1" placeholder="Your name" />
             </div>
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-slate-700">Email</label>
+              <label htmlFor="email" className="block font-semibold">Email</label>
               <input id="email" name="email" type="email" autoComplete="email" required className="field-light mt-1" placeholder="you@company.com" />
             </div>
             <div>
-              <label htmlFor="message" className="block text-sm font-medium text-slate-700">Message</label>
+              <label htmlFor="message" className="block font-semibold">Message</label>
               <textarea id="message" name="message" rows={5} required className="field-light mt-1" placeholder="Tell us about your project" />
             </div>
             <button type="submit" className="btn-primary">Send message</button>

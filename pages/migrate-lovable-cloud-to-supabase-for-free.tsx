@@ -83,68 +83,68 @@ export default function MigrateLovableCloudForFreePage() {
       </Head>
 
       <article className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">Lovable to Supabase guide</p>
-        <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+        <p className="label">Lovable to Supabase guide</p>
+        <h1 className="mt-3 display">
           Can you migrate Lovable Cloud to Supabase for free?
         </h1>
-        <p className="mt-6 text-lg leading-8 text-slate-600">
+        <p className="mt-6 text-lg text-body">
           Short answer: yes for tool cost, no for total cost if the app has real users. You can migrate Lovable Cloud
           to Supabase without paying a platform fee. The work is database migration, authentication migration, storage
           migration, Row Level Security, and a production cutover.
         </p>
 
-        <h2 className="mt-12 text-2xl font-bold text-slate-900">Is Lovable Cloud to Supabase migration free?</h2>
-        <p className="mt-4 leading-7 text-slate-600">
+        <h2 className="mt-12 heading-sm">Is Lovable Cloud to Supabase migration free?</h2>
+        <p className="mt-4 text-body">
           Supabase is open source and has a free cloud tier. There is no mandatory paid exporter. A Lovable backend
           migration still takes focused engineering: mapping tables, exporting data, moving auth providers, remapping
           file URLs, wiring the frontend SDK, and proving RLS. That is why search results mix “free” with paid Lovable
           to Supabase migration services.
         </p>
 
-        <h2 className="mt-12 text-2xl font-bold text-slate-900">What DIY actually costs</h2>
-        <p className="mt-4 leading-7 text-slate-600">
+        <h2 className="mt-12 heading-sm">What DIY actually costs</h2>
+        <p className="mt-4 text-body">
           A typical Lovable Cloud to Supabase migration has six phases: architecture audit, database export, schema
           import, auth user migration, storage transfer, then frontend SDK swap and testing. First-time DIY often
           stalls on password hashes or broken media URLs. If the product already has customers, downtime and data
           mistakes cost more than a scoped professional cutover.
         </p>
 
-        <h2 className="mt-12 text-2xl font-bold text-slate-900">When free DIY makes sense</h2>
-        <p className="mt-4 leading-7 text-slate-600">
+        <h2 className="mt-12 heading-sm">When free DIY makes sense</h2>
+        <p className="mt-4 text-body">
           DIY is reasonable for a small MVP with few tables, no file storage, an experienced Supabase developer on the
           team, and no live users yet. If that is you, start with a{" "}
-          <Link href="/lovable-to-supabase#audit" className="font-semibold text-sky-800 hover:underline">
+          <Link href="/lovable-to-supabase#audit" className="font-semibold text-link hover:underline">
             free Lovable to Supabase audit
           </Link>{" "}
           so you still get a checklist before you touch production data.
         </p>
 
-        <h2 className="mt-12 text-2xl font-bold text-slate-900">When paid migration is the better ROI</h2>
-        <p className="mt-4 leading-7 text-slate-600">
+        <h2 className="mt-12 heading-sm">When paid migration is the better ROI</h2>
+        <p className="mt-4 text-body">
           Hire a Lovable to Supabase migration service when users are live, relationships or JSONB are complex, you
           need auth without a mass password reset, or your team should keep shipping features. WEBSRC migrations start
           from $399 USD as a minimum, not a flat fee. Scope comes after the free audit.
         </p>
 
-        <h2 className="mt-12 text-2xl font-bold text-slate-900">Supabase Cloud vs self-hosted after you leave Lovable</h2>
-        <p className="mt-4 leading-7 text-slate-600">
+        <h2 className="mt-12 heading-sm">Supabase Cloud vs self-hosted after you leave Lovable</h2>
+        <p className="mt-4 text-body">
           After a Lovable Cloud migration you can land on official Supabase Cloud (fast, managed) or self-hosted
           Supabase on your own servers (maximum control). Own-your-backend does not require self-hosting on day one.
         </p>
 
-        <p className="mt-8 rounded-2xl border border-sky-200 bg-sky-50 p-5 text-sm leading-6 text-slate-700">
+        <p className="cell mt-12">
           Next step: read the full{" "}
-          <Link href="/lovable-to-supabase" className="font-semibold text-sky-800 hover:underline">
+          <Link href="/lovable-to-supabase" className="font-semibold text-link hover:underline">
             Lovable to Supabase migration service
           </Link>{" "}
           page, or request the free written audit below.
         </p>
       </article>
 
-      <section className="border-t border-slate-200 bg-slate-50 px-6 py-16" id="audit">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-3xl font-black text-slate-900">Start your free Lovable Cloud to Supabase audit</h2>
-          <p className="mt-3 max-w-2xl text-slate-600">
+      <section className="band-ink py-20" id="audit">
+        <div className="wrap">
+          <h2 className="heading">Start your free Lovable Cloud to Supabase audit</h2>
+          <p className="mt-3 max-w-2xl text-body">
             No spam. We reply with lock-in risks, what has to move, and whether DIY or a scoped migration is cheaper.
           </p>
           <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">

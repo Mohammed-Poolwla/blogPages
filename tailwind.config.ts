@@ -9,8 +9,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        ink: "var(--ink)",
+        body: "var(--body)",
+        link: "var(--link)",
+        rule: "var(--rule)",
+        mist: "var(--mist)",
+        brand: "var(--cyan)",
+        signal: "var(--signal)",
       },
     },
   },

@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { servicePageList } from '@/lib/services';
 
 const WHATSAPP_NUMBER = String(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "918109041335").replace(/[^\d]/g, "");
@@ -19,77 +18,52 @@ const Footer = () => {
   );
 
   return (
-    <footer className="border-t border-[#123456] bg-[#0b1f3a] text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="band-ink overflow-hidden">
+      <div className="wrap pt-16">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
-            <Link href="/" className="inline-block rounded-md bg-white/95 px-2 py-1.5" aria-label="WEBSRC home">
-              <Image
-                src="/images/websrc-logo.png"
-                alt="WEBSRC - IT Solutions & Services"
-                width={220}
-                height={60}
-                className="h-11 w-auto"
-              />
-            </Link>
-            <p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">
-              Lovable to Supabase migration, AI apps, automation, audits, and production hardening for founders who need to own their backend.
-            </p>
-            <Link href="/contact" className="btn-primary mt-5 !bg-[#00b4d8] !px-4 !py-2 text-sm hover:!bg-[#12c4e6]">
-              Talk to Our Experts
-            </Link>
+            <p className="heading-sm max-w-sm">Have an unfinished build, or more client work than your team can handle?</p>
+            <a href="mailto:info@websrc.uk" className="text-link mt-5 inline-block text-xl">info@websrc.uk</a>
           </div>
           <div>
-            <h4 className="font-semibold text-white">Navigate</h4>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li><Link href="/about" className="transition-colors hover:text-white">About</Link></li>
-              <li><Link href="/services" className="transition-colors hover:text-white">Services</Link></li>
-              <li><Link href="/crayon-editor" className="transition-colors hover:text-white">Crayon Editor</Link></li>
-              <li><Link href="/book" className="transition-colors hover:text-white">Book Appointment</Link></li>
-              <li><Link href="/contact" className="transition-colors hover:text-white">Contact</Link></li>
-              <li><Link href="/privacy" className="transition-colors hover:text-white">Privacy</Link></li>
-              <li><Link href="/terms" className="transition-colors hover:text-white">Terms</Link></li>
+            <h4 className="font-bold">Pages</h4>
+            <ul className="mt-3 space-y-2 text-base text-body">
+              <li><Link href="/about" className="hover:text-ink">About</Link></li>
+              <li><Link href="/services" className="hover:text-ink">Services</Link></li>
+              <li><Link href="/crayon-editor" className="hover:text-ink">Crayon Editor</Link></li>
+              <li><Link href="/book" className="hover:text-ink">Book a call</Link></li>
+              <li><Link href="/contact" className="hover:text-ink">Contact</Link></li>
+              <li><Link href="/privacy" className="hover:text-ink">Privacy</Link></li>
+              <li><Link href="/terms" className="hover:text-ink">Terms</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-white">Migration services</h4>
-            <ul className="mt-3 space-y-2 text-sm">
+            <h4 className="font-bold">Migrations</h4>
+            <ul className="mt-3 space-y-2 text-base text-body">
               {migrationLinks.map((page) => (
                 <li key={page.slug}>
-                  <Link href={`/${page.slug}`} className="transition-colors hover:text-white">
-                    {page.navLabel}
-                  </Link>
+                  <Link href={`/${page.slug}`} className="hover:text-ink">{page.navLabel}</Link>
                 </li>
               ))}
-              <li>
-                <Link href="/services" className="transition-colors hover:text-[#7dd3fc]">
-                  View all services
-                </Link>
-              </li>
+              <li><Link href="/services" className="hover:text-ink">All services</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-white">Profiles</h4>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
-                  WhatsApp: +91 81090 41335
-                </a>
-              </li>
-              <li><a href="https://www.linkedin.com/in/mohammed-poolwala-41621896/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">LinkedIn</a></li>
-              <li><a href="https://www.upwork.com/freelancers/~0127aaf7f87ebb7377" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">Upwork</a></li>
-              <li><a href="https://github.com/Mohammed-Poolwla" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">GitHub</a></li>
-              <li><a href="https://medium.com/@mohammed.poolwala_1888" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">Medium</a></li>
+            <h4 className="font-bold">Elsewhere</h4>
+            <ul className="mt-3 space-y-2 text-base text-body">
+              <li><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-ink">WhatsApp +91 81090 41335</a></li>
+              <li><a href="https://www.linkedin.com/in/mohammed-poolwala-41621896/" target="_blank" rel="noopener noreferrer" className="hover:text-ink">LinkedIn</a></li>
+              <li><a href="https://www.upwork.com/freelancers/~0127aaf7f87ebb7377" target="_blank" rel="noopener noreferrer" className="hover:text-ink">Upwork</a></li>
+              <li><a href="https://github.com/Mohammed-Poolwla" target="_blank" rel="noopener noreferrer" className="hover:text-ink">GitHub</a></li>
+              <li><a href="https://medium.com/@mohammed.poolwala_1888" target="_blank" rel="noopener noreferrer" className="hover:text-ink">Medium</a></li>
             </ul>
           </div>
         </div>
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6">
-          <p className="text-xs text-slate-500">© {new Date().getFullYear()} WEBSRC. All rights reserved.</p>
-          <p className="text-xs text-slate-500">
-            Built by <Link href="https://www.websrc.uk" className="transition-colors hover:text-white">WEBSRC</Link>
-          </p>
-        </div>
+        <p className="mt-14 text-sm text-body">© {new Date().getFullYear()} WEBSRC, Indore, India</p>
       </div>
+      <p aria-hidden="true" className="mt-4 select-none whitespace-nowrap text-center text-[17.6vw] font-extrabold leading-[0.72] tracking-[-0.05em] text-[#22d0f2] [font-stretch:125%] [margin-bottom:-0.04em]">
+        WEBSRC
+      </p>
     </footer>
   );
 };

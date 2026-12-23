@@ -9,7 +9,7 @@ export default function PrivacyPage() {
         <title>Privacy Policy - WEBSRC</title>
         <meta name="robots" content="noodp" />
       </Head>
-      <div className="max-w-3xl mx-auto px-6 py-14 legal-page">
+      <div className="legal-page mx-auto max-w-3xl px-6 py-16 sm:py-24">
         <h1>Privacy Policy</h1>
         <p><strong>Last updated:</strong> {new Date().getFullYear()}</p>
         <p>

@@ -1,32 +1,13 @@
 import Head from "next/head";
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import ArchitectureDiagram from "@/components/migration/ArchitectureDiagram";
 import Layout from "@/components/layout";
 import FaqAccordion from "@/components/migration/FaqAccordion";
 import MigrationForm, { WhatsAppAuditCard } from "@/components/migration/MigrationForm";
 import { SITE_URL, servicePages } from "@/lib/services";
 import type { ServicePageConfig } from "@/lib/services/types";
 import { bookHref } from "@/lib/booking";
-import {
-  AlertTriangle,
-  ArrowRight,
-  Boxes,
-  Check,
-  Cloud,
-  Shield,
-  Users,
-  Wrench,
-} from "lucide-react";
-
-const ArchitectureDiagram = dynamic(
-  () => import("@/components/migration/ArchitectureDiagram"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="h-[420px] animate-pulse rounded-2xl border border-slate-200 bg-slate-100" aria-hidden />
-    ),
-  }
-);
+import { ArrowRight, Shield, Users, Wrench } from "lucide-react";
 
 function HighlightPriceText({ text }: { text: string }) {
   // Keep "from / starting from $399" together so it never reads as a fixed flat fee.
@@ -201,7 +182,7 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
       </Head>
 
       <nav className="border-b border-[#d9e2ec] bg-white" aria-label="Breadcrumb">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 px-6 py-3 text-xs text-[#5b6b7c]">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 px-6 py-3 text-xs text-body">
           <Link href="/" className="transition-colors hover:text-[#0b1f3a]">
             Home
           </Link>
@@ -210,45 +191,29 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
             Services
           </Link>
           <span aria-hidden>/</span>
-          <span className="font-medium text-[#0b1f3a]">{config.navLabel}</span>
+          <span className="font-medium text-ink">{config.navLabel}</span>
         </div>
       </nav>
 
-      <section className="parallax-hero">
-        <div className="parallax-layer layer-grid" />
-        <div className="parallax-layer layer-glow" />
-        <div className="parallax-layer layer-rings" />
+      <section className="band-cyan">
 
-        <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-16 sm:pb-28 sm:pt-20">
+        <div className="wrap pb-20 pt-16 sm:pb-28 sm:pt-20">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-semibold tracking-wide text-sky-800">
-                <span className="h-2 w-2 rounded-full bg-cyan-300" />
-                {config.eyebrow}
-              </p>
-              <p className="mt-5 text-sm font-semibold text-sky-700">{config.tagline}</p>
-              <h1 className="mt-4 text-4xl font-black leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.15rem]">
+              <p className="label">{config.tagline}</p>
+              <h1 className="mt-3 display lg:!text-[3.5rem]">
                 {config.h1}
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
+              <p className="mt-6 max-w-xl text-base text-body sm:text-lg">
                 <HighlightPriceText text={config.heroBody} />
               </p>
 
               {config.pricing ? (
-                <div className="mt-6 inline-flex flex-col gap-2 rounded-2xl border border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 px-5 py-4 shadow-lg shadow-amber-500/15">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700">Starting price (minimum)</p>
-                  <p className="flex flex-wrap items-baseline gap-2 text-2xl font-bold text-slate-900 sm:text-3xl">
-                    <span className="text-lg font-semibold text-slate-600 sm:text-xl">Starting from</span>
-                    <span className="price-highlight price-highlight--lg">
-                      {priceAmount || config.pricing.amountLabel}
-                    </span>
-                    <span className="text-lg font-semibold text-slate-600 sm:text-xl">
-                      {config.pricing.currency || "USD"}
-                    </span>
+                <div className="mt-8 max-w-xl border-l-[10px] border-ink pl-5">
+                  <p className="heading-sm">
+                    Starting from {priceAmount || config.pricing.amountLabel} {config.pricing.currency || "USD"}
                   </p>
-                  <p className="max-w-md text-sm text-slate-600">
-                    <HighlightPriceText text={config.pricing.note} />
-                  </p>
+                  <p className="mt-1 text-body">{config.pricing.note}</p>
                 </div>
               ) : null}
 
@@ -261,13 +226,6 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
                 </Link>
               </div>
 
-              <ul className="mt-10 grid max-w-xl grid-cols-2 gap-2 sm:grid-cols-4">
-                {config.heroChips.map((item) => (
-                  <li key={item} className="science-chip justify-center text-center">
-                    {item}
-                  </li>
-                ))}
-              </ul>
             </div>
 
             <ArchitectureDiagram steps={config.architectureSteps} />
@@ -275,37 +233,33 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-slate-100/70" aria-label="Service trust badges">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 px-6 py-6 sm:gap-4">
+      <section className="band-ink" aria-label="What you can count on">
+        <ul className="wrap flex flex-wrap gap-x-10 gap-y-3 py-6 font-semibold">
           {config.trustBadges.map((badge) => (
-            <span
-              key={badge}
-              className="inline-flex items-center gap-2 rounded-full rounded-full border border-sky-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm sm:text-sm"
-            >
-              <Check className="h-3.5 w-3.5 text-sky-600" aria-hidden />
+            <li key={badge} className="flex items-center gap-3">
+              <span className="h-3 w-3 rounded-full bg-brand" aria-hidden />
               {badge}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {config.hookSection ? (
-        <section className="parallax-break" id="outcomes">
-          <div className="parallax-layer layer-lines" />
-          <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24">
+        <section className="band" id="outcomes">
+          <div className="wrap py-20 sm:py-24">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">{config.hookSection.eyebrow}</p>
-              <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">{config.hookSection.title}</h2>
-              <p className="mt-4 text-slate-600">{config.hookSection.intro}</p>
+              <p className="label">{config.hookSection.eyebrow}</p>
+              <h2 className="mt-3 heading">{config.hookSection.title}</h2>
+              <p className="mt-4 text-body">{config.hookSection.intro}</p>
             </div>
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {config.hookSection.items.map((item) => (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-sky-300 hover:shadow-md transition-all"
+                  className="cell"
                 >
-                  <h3 className="text-lg font-semibold text-slate-900">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.body}</p>
+                  <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-2 text-base text-body">{item.body}</p>
                 </article>
               ))}
             </div>
@@ -313,28 +267,23 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
         </section>
       ) : null}
 
-      <section className="parallax-deep-section" id="why">
-        <div className="parallax-layer layer-grid" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24">
+      <section className="band-mist" id="why">
+        <div className="wrap py-20 sm:py-24">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">{config.problemEyebrow}</p>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">{config.problemTitle}</h2>
-            <p className="mt-4 text-slate-600">{config.problemIntro}</p>
+            <p className="label">{config.problemEyebrow}</p>
+            <h2 className="mt-3 heading">{config.problemTitle}</h2>
+            <p className="mt-4 text-body">{config.problemIntro}</p>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {config.problems.map((p) => {
-              const Icon = p.icon;
               return (
                 <article
                   key={p.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md"
+                  className="cell"
                 >
-                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-50">
-                    <Icon className="h-5 w-5 text-sky-700" aria-hidden />
-                  </div>
-                  <h3 className="text-base font-semibold text-slate-900">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">{p.body}</p>
+                  <h3 className="text-base font-semibold text-ink">{p.title}</h3>
+                  <p className="mt-2 text-base text-body">{p.body}</p>
                 </article>
               );
             })}
@@ -342,73 +291,46 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
         </div>
       </section>
 
-      <section className="parallax-break" id="scope">
-        <div className="parallax-layer layer-lines" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">{config.mapEyebrow}</p>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">{config.mapTitle}</h2>
-            <p className="mt-4 text-slate-600">{config.mapIntro}</p>
+      <section className="band" id="scope">
+        <div className="wrap py-20 sm:py-24">
+          <div className="max-w-2xl">
+            <p className="label">{config.mapEyebrow}</p>
+            <h2 className="mt-3 heading">{config.mapTitle}</h2>
+            <p className="mt-4 text-body">{config.mapIntro}</p>
           </div>
 
-          <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-[1fr_auto_1fr]">
-            <div className="glass-panel p-6">
-              <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700">
-                <Cloud className="h-4 w-4 text-slate-400" aria-hidden />
-                {config.fromLabel}
-              </div>
-              <ul className="space-y-3">
+          <div className="mt-12 grid lg:grid-cols-2">
+            <div className="band-mist p-6 sm:p-10">
+              <h3 className="heading-sm">{config.fromLabel}</h3>
+              <ul className="ticks mt-6">
                 {config.fromStack.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm"
-                  >
-                    <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500" aria-hidden />
-                    {item}
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
-
-            <div className="hidden flex-col items-center justify-center lg:flex" aria-hidden>
-              <div className="migration-flow-pulse flex h-14 w-14 items-center justify-center rounded-full border border-sky-300 bg-sky-100">
-                <ArrowRight className="h-6 w-6 text-sky-700" />
-              </div>
-            </div>
-
-            <div className="glass-panel border-cyan-300/25 p-6">
-              <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-sky-800">
-                <Boxes className="h-4 w-4 text-sky-600" aria-hidden />
+            <div className="band-ink p-6 sm:p-10">
+              <h3 className="heading-sm flex items-center gap-4">
+                <ArrowRight className="h-8 w-8 shrink-0 text-link" aria-hidden />
                 {config.toLabel}
-              </div>
-              <ul className="space-y-3">
+              </h3>
+              <ul className="ticks mt-6">
                 {config.toStack.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-slate-700"
-                  >
-                    <Check className="h-4 w-4 shrink-0 text-sky-600" aria-hidden />
-                    {item}
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {config.migrateCards.map((card) => {
-              const Icon = card.icon;
               return (
-                <article key={card.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
-                    <Icon className="h-5 w-5 text-sky-700" aria-hidden />
-                  </div>
-                  <h3 className="text-lg font-semibold text-slate-900">{card.title}</h3>
+                <article key={card.title} className="cell">
+                  <h3 className="text-lg font-semibold text-ink">{card.title}</h3>
                   {card.items && (
                     <ul className="mt-3 space-y-1.5">
                       {card.items.map((item) => (
-                        <li key={item} className="flex items-center gap-2 text-sm text-slate-600">
-                          <span className="h-1 w-1 rounded-full bg-cyan-300" aria-hidden />
+                        <li key={item} className="flex items-center gap-2 text-base text-body">
+                          <span className="h-1 w-1 bg-cyan-300" aria-hidden />
                           {item}
                         </li>
                       ))}
@@ -421,70 +343,59 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
         </div>
       </section>
 
-      <section className="parallax-light parallax-light-section" id="services">
-        <div className="parallax-layer layer-light-dots" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24">
+      <section className="band-mist" id="services">
+        <div className="wrap py-20 sm:py-24">
           <div className="max-w-2xl">
-            <p className="text-xs uppercase tracking-[0.28em] text-cyan-700">{config.servicesEyebrow}</p>
-            <h2 className="mt-3 text-3xl font-bold text-[#0b1530] sm:text-4xl">{config.servicesTitle}</h2>
-            <p className="mt-4 text-slate-700">{config.servicesIntro}</p>
+            <p className="label">{config.servicesEyebrow}</p>
+            <h2 className="mt-3 heading">{config.servicesTitle}</h2>
+            <p className="mt-4 text-body">{config.servicesIntro}</p>
           </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {config.servicesIncluded.map((s) => (
               <article
                 key={s.title}
-                className="rounded-2xl border border-slate-200 bg-white/85 p-6 shadow-sm backdrop-blur-sm"
+                className="cell"
               >
-                <h3 className="text-lg font-semibold text-[#0b1530]">{s.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-700">{s.body}</p>
+                <h3 className="text-lg font-semibold text-ink">{s.title}</h3>
+                <p className="mt-2 text-base text-body">{s.body}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="parallax-deep-section" id="process">
-        <div className="parallax-layer layer-glow-soft" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24">
+      <section className="band-cyan" id="process">
+        <div className="wrap py-20 sm:py-24">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">{config.processEyebrow}</p>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">{config.processTitle}</h2>
-            <p className="mt-4 text-slate-600">{config.processIntro}</p>
+            <p className="label">{config.processEyebrow}</p>
+            <h2 className="mt-3 heading">{config.processTitle}</h2>
+            <p className="mt-4 text-body">{config.processIntro}</p>
           </div>
 
-          <ol className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {config.processSteps.map((step, i) => (
-              <li key={step.n} className="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <div className="text-xs font-mono text-sky-600/80">{step.n}</div>
-                <h3 className="mt-2 text-lg font-semibold text-slate-900">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-400">{step.body}</p>
-                {i < config.processSteps.length - 1 && (
-                  <span className="absolute bottom-4 right-5 hidden text-sky-600/40 xl:inline" aria-hidden>
-                    →
-                  </span>
-                )}
+          <ol className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
+            {config.processSteps.map((step) => (
+              <li key={step.n} className="cell">
+                <h3 className="mt-2 text-lg font-semibold text-ink">{step.title}</h3>
+                <p className="mt-2 text-base text-body">{step.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="parallax-break" id="why-websrc">
-        <div className="parallax-layer layer-lines" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24">
+      <section className="band" id="why-websrc">
+        <div className="wrap py-20 sm:py-24">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">{config.whyEyebrow}</p>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">{config.whyTitle}</h2>
-            <p className="mt-4 text-slate-600">{config.whyIntro}</p>
+            <p className="label">{config.whyEyebrow}</p>
+            <h2 className="mt-3 heading">{config.whyTitle}</h2>
+            <p className="mt-4 text-body">{config.whyIntro}</p>
           </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {config.whyPoints.map((w) => {
-              const Icon = w.icon;
               return (
-                <article key={w.title} className="glass-tile p-6">
-                  <Icon className="h-5 w-5 text-sky-700" aria-hidden />
-                  <h3 className="mt-3 text-lg font-semibold text-slate-900">{w.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">{w.body}</p>
+                <article key={w.title} className="cell">
+                  <h3 className="mt-3 text-lg font-semibold text-ink">{w.title}</h3>
+                  <p className="mt-2 text-base text-body">{w.body}</p>
                 </article>
               );
             })}
@@ -492,14 +403,13 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
         </div>
       </section>
 
-      <section className="parallax-deep-section" id="deliverables">
-        <div className="parallax-layer layer-grid" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+      <section className="band-mist" id="deliverables">
+        <div className="wrap py-20 sm:py-24">
+          <div className="grid gap-10 lg:grid-cols-2">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">{config.deliverablesEyebrow}</p>
-              <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">{config.deliverablesTitle}</h2>
-              <p className="mt-4 text-slate-600">{config.deliverablesIntro}</p>
+              <p className="label">{config.deliverablesEyebrow}</p>
+              <h2 className="mt-3 heading">{config.deliverablesTitle}</h2>
+              <p className="mt-4 text-body">{config.deliverablesIntro}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#audit" className="btn-primary">
                   Get Free Migration Audit
@@ -509,28 +419,21 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
                 </Link>
               </div>
             </div>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="ticks">
               {config.deliverables.map((d) => (
-                <li
-                  key={d}
-                  className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm"
-                >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" aria-hidden />
-                  {d}
-                </li>
+                <li key={d} className="font-semibold">{d}</li>
               ))}
             </ul>
           </div>
         </div>
       </section>
 
-      <section className="parallax-break" id="faq">
-        <div className="parallax-layer layer-glow-soft" />
+      <section className="band" id="faq">
         <div className="relative mx-auto max-w-3xl px-6 py-20 sm:py-24">
-          <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">{config.faqEyebrow}</p>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">{config.faqTitle}</h2>
-            <p className="mt-4 text-slate-600">{config.faqIntro}</p>
+          <div>
+            <p className="label">{config.faqEyebrow}</p>
+            <h2 className="mt-3 heading">{config.faqTitle}</h2>
+            <p className="mt-4 text-body">{config.faqIntro}</p>
           </div>
           <div className="mt-10">
             <FaqAccordion items={config.faqs} />
@@ -539,39 +442,31 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
       </section>
 
       {related.length > 0 && (
-        <section className="border-y border-slate-200 bg-slate-100/70" id="related">
-          <div className="mx-auto max-w-7xl px-6 py-14">
-            <h2 className="text-2xl font-bold text-slate-900">Related WEBSRC services</h2>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="band" id="related">
+          <div className="wrap pb-20">
+            <h2 className="heading-sm">Related services</h2>
+            <p className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
               {related.map((page) => (
-                <Link
-                  key={page.slug}
-                  href={`/${page.slug}`}
-                  className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm transition-colors hover:border-cyan-300/30 hover:text-slate-900"
-                >
+                <Link key={page.slug} href={`/${page.slug}`} className="text-link">
                   {page.navLabel}
                 </Link>
               ))}
               {config.slug === "lovable-to-supabase" || config.slug === "lovable-migration" ? (
-                <Link
-                  href="/migrate-lovable-cloud-to-supabase-for-free"
-                  className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm transition-colors hover:border-cyan-300/30 hover:text-slate-900"
-                >
+                <Link href="/migrate-lovable-cloud-to-supabase-for-free" className="text-link">
                   Can you migrate Lovable Cloud to Supabase for free?
                 </Link>
               ) : null}
-            </div>
+            </p>
           </div>
         </section>
       )}
 
-      <section className="parallax-deep-section" id="audit">
-        <div className="parallax-layer layer-grid" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24">
+      <section className="band-ink" id="audit">
+        <div className="wrap py-20 sm:py-24">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">{config.auditEyebrow || "Get started"}</p>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">{config.auditTitle}</h2>
-            <p className="mt-4 text-slate-600">
+            <p className="label">{config.auditEyebrow || "Get started"}</p>
+            <h2 className="mt-3 heading">{config.auditTitle}</h2>
+            <p className="mt-4 text-body">
               <HighlightPriceText text={config.auditIntro} />
             </p>
           </div>
@@ -579,35 +474,33 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
             <WhatsAppAuditCard />
             <MigrationForm formSubject={config.formSubject} submitLabel="Get My Free Audit" compact />
           </div>
-          <ul className="mt-8 grid gap-3 text-sm text-slate-600 sm:grid-cols-3">
+          <ul className="mt-8 grid gap-3 text-base text-body sm:grid-cols-3">
             <li className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-sky-600" aria-hidden />
+              <Users className="h-4 w-4 text-link" aria-hidden />
               {config.auditBullets[0]}
             </li>
             <li className="flex items-center gap-2">
-              <Wrench className="h-4 w-4 text-sky-600" aria-hidden />
+              <Wrench className="h-4 w-4 text-link" aria-hidden />
               {config.auditBullets[1]}
             </li>
             <li className="flex items-center gap-2">
-              <Shield className="h-4 w-4 text-sky-600" aria-hidden />
+              <Shield className="h-4 w-4 text-link" aria-hidden />
               {config.auditBullets[2]}
             </li>
           </ul>
         </div>
       </section>
 
-      <section className="parallax-cta">
-        <div className="parallax-layer layer-grid" />
-        <div className="parallax-layer layer-glow" />
-        <div className="relative mx-auto max-w-5xl px-6 py-24 text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-sky-700">{config.finalEyebrow}</p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-black leading-tight text-slate-900 sm:text-5xl">
+      <section className="band-cyan">
+        <div className="relative wrap py-24">
+          <p className="label">{config.finalEyebrow}</p>
+          <h2 className="mt-4 max-w-3xl heading">
             {config.finalTitle}
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-slate-700">
+          <p className="mt-5 max-w-2xl text-body">
             <HighlightPriceText text={config.finalBody} />
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <a href="#audit" className="btn-primary">
               Get Free Migration Audit
             </a>

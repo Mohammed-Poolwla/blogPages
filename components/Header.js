@@ -1,97 +1,79 @@
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { useRouter } from 'next/router';
+import Logo from './Logo';
+
+const links = [
+  { href: '/#projects', label: 'Work' },
+  { href: '/services', label: 'Services' },
+  { href: '/lovable-to-supabase', label: 'Lovable to Supabase' },
+  { href: '/crayon-editor', label: 'Crayon' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const { pathname } = useRouter();
+  const current = (href) => (pathname === href ? 'page' : undefined);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#d9e2ec] bg-white/95 text-[#0b1f3a] backdrop-blur-lg shadow-sm shadow-[#0b1f3a]/5">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <header className="sheet sticky top-0 z-50">
+      <div className="flex min-h-[72px] items-stretch justify-between pl-[clamp(20px,4vw,56px)]">
         <Link href="/" className="inline-flex items-center" aria-label="WEBSRC home">
-          <Image
-            src="/images/websrc-logo.png"
-            alt="WEBSRC - IT Solutions & Services"
-            width={220}
-            height={60}
-            className="h-10 w-auto sm:h-11"
-            priority
-          />
+          <Logo className="text-[1.45rem] sm:text-[1.7rem]" />
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
-          <Link href="/" className="text-[#5b6b7c] transition-colors hover:text-[#0b1f3a]">
-            Home
-          </Link>
-          <Link href="/about" className="text-[#5b6b7c] transition-colors hover:text-[#0b1f3a]">
-            About
-          </Link>
-          <Link href="/services" className="text-[#5b6b7c] transition-colors hover:text-[#0b1f3a]">
-            Services
-          </Link>
-          <Link href="/lovable-to-supabase" className="text-[#5b6b7c] transition-colors hover:text-[#0b1f3a]">
-            Lovable to Supabase
-          </Link>
-          <Link href="/crayon-editor" className="text-[#5b6b7c] transition-colors hover:text-[#0b1f3a]">
-            Crayon
-          </Link>
-          <Link href="/book" className="btn-primary !rounded-md !px-4 !py-2 text-sm">
-            Talk to Our Experts
+        <nav className="hidden items-stretch gap-7 text-base font-semibold lg:flex" aria-label="Main">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={current(l.href)}
+              className="flex items-center border-b-4 border-t-4 border-transparent transition-colors hover:border-b-[#22d0f2] aria-[current=page]:border-b-[#06224a]"
+            >
+              {l.label}
+            </Link>
+          ))}
+          <Link
+            href="/book"
+            className="ml-2 flex items-center bg-[#06224a] px-8 font-bold text-white transition-colors hover:bg-[#ff5a2b] hover:text-[#06224a]"
+          >
+            Book a call
           </Link>
         </nav>
 
-        <div className="md:hidden">
-          <button
-            onClick={toggleMenu}
-            className="rounded border border-slate-300 p-2 text-slate-700 hover:text-slate-900"
-            aria-label="Toggle navigation menu"
-          >
-            <svg
-              className="h-6 w-6"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
+          className="bg-[#06224a] px-6 text-base font-bold text-white lg:hidden"
+        >
+          {isMenuOpen ? 'Close' : 'Menu'}
+        </button>
       </div>
 
       {isMenuOpen && (
-        <div className="border-t border-slate-200 bg-white/95 px-4 py-4 md:hidden sm:px-6">
-          <div className="space-y-3 text-slate-700">
-            <Link href="/" className="block hover:text-slate-900">
-              Home
+        <nav id="mobile-menu" className="bg-[#06224a] px-5 pb-8 pt-3 text-white lg:hidden" aria-label="Mobile">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              onClick={() => setIsMenuOpen(false)}
+              className="block border-b border-white/25 py-3 text-2xl font-bold tracking-tight"
+            >
+              {l.label}
             </Link>
-            <Link href="/about" className="block hover:text-slate-900">
-              About
-            </Link>
-            <Link href="/services" className="block hover:text-slate-900">
-              Services
-            </Link>
-            <Link href="/lovable-to-supabase" className="block hover:text-slate-900">
-              Lovable to Supabase
-            </Link>
-            <Link href="/crayon-editor" className="block hover:text-slate-900">
-              Crayon Editor
-            </Link>
-            <Link href="/book" className="btn-primary inline-flex w-full justify-center">
-              Talk to Our Experts
-            </Link>
-            <Link href="/contact" className="btn-ghost-light inline-flex w-full justify-center">
-              Contact
-            </Link>
-          </div>
-        </div>
+          ))}
+          <Link
+            href="/book"
+            onClick={() => setIsMenuOpen(false)}
+            className="mt-6 flex min-h-[52px] items-center justify-center bg-[#22d0f2] font-bold text-[#06224a]"
+          >
+            Book a call
+          </Link>
+        </nav>
       )}
     </header>
   );

@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Layout from "@/components/layout";
 import MigrationForm, { WhatsAppAuditCard } from "@/components/migration/MigrationForm";
-import { useMemo, useState } from "react";
 
 type MediumPost = { title: string; link: string; pubDate?: string };
 
@@ -98,19 +97,35 @@ const projectsData: ReadonlyArray<Project> = [
   },
 ] as const;
 
+const featuredTitles = ["crayoneditor.com", "mypure.co.uk", "newmedimmediatecare.com", "ferjeappen.no"];
+
+const services = [
+  { t: "Lovable to Supabase", d: "Database, auth, storage and security rules moved to a Supabase project you own.", href: "/lovable-to-supabase" },
+  { t: "Web and mobile apps", d: "Next.js and React Native products with shared architecture and fast iteration.", href: "/services" },
+  { t: "Shopify stores", d: "New builds, custom features, and migrations from platforms like Magento.", href: "/services" },
+  { t: "AI products", d: "AI features inside web apps and SaaS products, from first version to production.", href: "/ai-mvp-to-production" },
+  { t: "Automation", d: "n8n workflows and CRM integrations that take manual work off your team.", href: "/services" },
+  { t: "White-label team", d: "Extra delivery capacity for agencies, working under your brand.", href: "/contact" },
+];
+
+const formatDate = (value?: string) => {
+  const d = value ? new Date(value) : null;
+  return d && !Number.isNaN(d.getTime())
+    ? d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    : "";
+};
+
+const linkProps = (url: string) =>
+  url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+
 const HomePage = ({ medium }: { medium: MediumPost[] }) => {
   const siteUrl = "https://www.websrc.uk";
   const homeTitle = "WEBSRC | Lovable to Supabase Migration, AI Apps, and Automation";
   const homeDescription =
     "WEBSRC migrates Lovable Cloud to Supabase, then builds production AI apps and automation. Led by Mohammed Poolwala (Forward Deployed AI Engineering). Own your backend: database, auth, storage, and RLS. Free migration audit.";
   const ogImage = `${siteUrl}/landing-images/crayoneditor-com.png`;
-  const filters = ["All", "Web", "Mobile", "Performance", "Design", "AI", "Shopify"] as const;
-  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
-
-  const filteredProjects = useMemo(() => {
-    if (filter === "All") return projectsData;
-    return projectsData.filter((p) => p.tags.includes(filter as Project["tags"][number]));
-  }, [filter]);
+  const featured = featuredTitles.map((title) => projectsData.find((p) => p.title === title)!);
+  const others = projectsData.filter((p) => !featuredTitles.includes(p.title));
 
   return (
     <Layout>
@@ -185,269 +200,137 @@ const HomePage = ({ medium }: { medium: MediumPost[] }) => {
         />
       </Head>
 
-      <section className="parallax-hero">
-        <div className="parallax-layer layer-grid" />
-        <div className="parallax-layer layer-glow" />
-        <div className="parallax-layer layer-rings" />
-
-        <div className="relative mx-auto max-w-7xl px-6 py-24 sm:py-32">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-xs tracking-wide text-sky-700">
-                <span className="h-2 w-2 rounded-full bg-cyan-300" />
-                Full service digital engineering
-              </div>
-              <h1 className="mt-6 text-5xl font-black leading-[1.05] tracking-tight text-slate-900 sm:text-6xl">
-                <span className="brand-gradient">WEBSRC</span>
-                <span className="mt-3 block text-xl font-semibold tracking-tight text-slate-600 sm:text-2xl">
-                  Build production apps that convert.
-                </span>
-              </h1>
-              <p className="mt-7 max-w-xl text-base text-slate-600 sm:text-lg">
-                Lovable to Supabase specialists for founders who need to own their backend.
-                We also build web and mobile apps, Shopify stores, and AI automation, and work as a
-                white-label development team for agencies.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {["A/B Tested", "Core Web Vitals", "AI-Assisted", "System Design"].map((item) => (
-                  <span key={item} className="science-chip">
-                    {item}
-                  </span>
-                ))}
-              </div>
-              <p className="mt-4 text-xs text-sky-700/90 tracking-[0.18em]">
-                PERFORMANCE + USABILITY + AUTOMATION = SCALABLE DIGITAL OUTCOMES
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="#audit" className="btn-primary">
-                  Get Free Migration Audit
-                </Link>
-                <Link href="/lovable-to-supabase" className="btn-ghost-light">
-                  Lovable to Supabase
-                </Link>
-              </div>
-              <div className="mt-10 grid max-w-xl grid-cols-3 gap-3 text-center text-sm">
-                <div className="glass-tile py-3">
-                  <div className="text-lg font-semibold text-slate-900">15+</div>
-                  <div className="text-slate-600">Launches</div>
-                </div>
-                <div className="glass-tile py-3">
-                  <div className="text-lg font-semibold text-slate-900">13+</div>
-                  <div className="text-slate-600">Years</div>
-                </div>
-                <div className="glass-tile py-3">
-                  <div className="text-lg font-semibold text-slate-900">95+</div>
-                  <div className="text-slate-600">CWV</div>
-                </div>
-              </div>
-            </div>
-
-            <Link href="/crayon-editor" className="glass-panel block overflow-hidden">
-              <div className="relative h-80 sm:h-96">
-                <Image
-                  src="/landing-images/crayoneditor-com.png"
-                  alt="Crayon Editor — WEBSRC house product"
-                  width={1600}
-                  height={1000}
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <p className="mb-1 text-xs uppercase tracking-[0.2em] !text-sky-200">House Product</p>
-                  <h3 className="text-2xl font-semibold text-[#ffffff]">crayoneditor.com</h3>
-                  <p className="text-sm text-[#e2e8f0]">
-                    Lovable → self-hosted Supabase · Next.js · React Native · live users
-                  </p>
-                </div>
-              </div>
-            </Link>
+      <section className="band-cyan hero">
+        <div className="hero-text">
+          <h1 className="display">We move Lovable apps to Supabase, then build what comes next.</h1>
+          <p className="mt-7 max-w-[34rem] text-lg text-body sm:text-xl">
+            WEBSRC is a development team for founders who need to own their backend, and for agencies
+            who need more hands. Web and mobile apps, Shopify stores and AI automation.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="#audit" className="btn-primary">Get a free migration audit</Link>
+            <Link href="#projects" className="btn-ghost-light">See our work</Link>
           </div>
+        </div>
+
+        <div className="hero-art">
+          <svg viewBox="0 0 700 640" aria-hidden="true" preserveAspectRatio="none">
+            <path d="M60 700 V400 M150 300 V172 L222 100 H300" fill="none" stroke="#06224a" strokeWidth="22" />
+            <path d="M300 470 V500 L362 562 H500 M600 400 V300 M600 100 V-40" fill="none" stroke="#06224a" strokeWidth="22" />
+          </svg>
+          <Link href="https://www.mypure.co.uk" {...linkProps("https://www.mypure.co.uk")} className="left-[36%] top-[5%] h-[45%] w-[72%]">
+            <Image src="/landing-images/mypure-co-uk.webp" alt="MyPure Shopify store" width={1600} height={1000} priority sizes="50vw" />
+          </Link>
+          <Link href="/crayon-editor" className="left-0 top-[41%] h-[36%] w-[60%]">
+            <Image src="/landing-images/crayoneditor-com.png" alt="Crayon Editor, our own design studio" width={1024} height={509} priority sizes="40vw" />
+          </Link>
+          <Link href="https://newmedimmediatecare.com" {...linkProps("https://newmedimmediatecare.com")} className="left-[66%] top-[56%] h-[38%] w-[40%]">
+            <Image src="/landing-images/newmedimmediatecare-com.png" alt="NewMed Immediate Care website" width={1600} height={1600} sizes="30vw" />
+          </Link>
+          <svg viewBox="0 0 700 640" aria-hidden="true" preserveAspectRatio="none" className="pointer-events-none">
+            {[[252, 100, "#ffffff"], [150, 262, "#ff5a2b"], [462, 562, "#ffffff"]].map(([x, y, fill]) => (
+              <circle key={`${x}-${y}`} cx={x} cy={y} r="24" fill={String(fill)} stroke="#06224a" strokeWidth="16" />
+            ))}
+          </svg>
         </div>
       </section>
 
-      <section className="parallax-break">
-        <div className="parallax-layer layer-lines" />
-        <div className="relative mx-auto grid max-w-7xl gap-6 px-6 py-20 sm:grid-cols-3">
-          <div className="glass-tile p-6">
-            <div className="mb-2 text-3xl font-black text-sky-700">01</div>
-            <p className="text-sm text-slate-600">Strategy first architecture to reduce complexity before code.</p>
-          </div>
-          <div className="glass-tile p-6">
-            <div className="mb-2 text-3xl font-black text-sky-700">02</div>
-            <p className="text-sm text-slate-600">Clear, focused design that guides visitors to the next step.</p>
-          </div>
-          <div className="glass-tile p-6">
-            <div className="mb-2 text-3xl font-black text-sky-700">03</div>
-            <p className="text-sm text-slate-600">Fast handoff pipelines with measurable technical outcomes.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" className="parallax-deep-section">
-        <div className="parallax-layer layer-grid" />
-        <div className="parallax-layer layer-lines" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-3xl font-bold text-slate-900">Selected Work</h2>
-            <div className="flex flex-wrap gap-2">
-              {filters.map((f) => (
-                <button
-                  key={f}
-                  onClick={() => setFilter(f)}
-                  className={`rounded-full border px-3 py-1 text-sm transition-colors ${
-                    filter === f
-                      ? "border-cyan-300/70 bg-cyan-300/20 text-sky-700"
-                      : "border-slate-500/50 bg-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900"
-                  }`}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
+      <section id="projects" className="band">
+        <div className="wrap py-20 sm:py-28">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className="heading">Work that is out in the world</h2>
+            <p className="max-w-sm text-body">Over 13 years in software and more than 15 launches, for clients in the UK, Norway, Denmark and the US.</p>
           </div>
 
-          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((p, idx) => (
-              <article
-                key={p.title}
-                className={`${idx === 0 ? "sm:col-span-2 lg:col-span-2" : ""} group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg`}
-              >
-                <div className={`${idx === 0 ? "h-72" : "h-52"} relative overflow-hidden bg-slate-100`}>
-                  <Image
-                    src={p.image}
-                    alt={p.title}
-                    width={1600}
-                    height={1000}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-5">
-                  <div className="mb-3 flex flex-wrap gap-2">
-                    {p.houseProduct && (
-                      <span className="rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-0.5 text-xs font-semibold text-sky-800">
-                        House Product
-                      </span>
-                    )}
-                    {p.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <h3 className="text-lg font-semibold text-slate-900">{p.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600">{p.summary}</p>
-                  {p.houseProduct && (
-                    <p className="mt-3 text-xs leading-5 text-slate-500">
-                      Stack: Next.js · Postgres · self-hosted Supabase · React Native (Android + iOS) · SEO-ready
-                    </p>
-                  )}
-                  {p.url ? (
-                    <Link
-                      href={p.url}
-                      {...(p.url.startsWith("http")
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                      className="mt-4 inline-flex text-sm font-medium text-sky-700 transition-colors hover:text-sky-800"
-                    >
-                      {p.houseProduct ? "View case study →" : "Open project →"}
-                    </Link>
-                  ) : (
-                    <p className="mt-4 text-sm text-slate-500">Client project</p>
-                  )}
-                </div>
+          <div className="mt-12 grid gap-x-8 gap-y-16 lg:grid-cols-12">
+            {featured.map((p, i) => (
+              <article key={p.title} className={i === 0 || i === 3 ? "lg:col-span-7" : "lg:col-span-5"}>
+                <a href={p.url} {...linkProps(p.url!)} className="shot h-[260px] sm:h-[420px]" tabIndex={-1} aria-hidden="true">
+                  <Image src={p.image} alt="" width={1600} height={1000} sizes="(min-width: 1024px) 60vw, 100vw" />
+                </a>
+                <h3 className="heading-sm mt-5">{p.title}</h3>
+                <p className="mt-2 max-w-[38rem] text-body">{p.summary}</p>
+                <Link href={p.url!} {...linkProps(p.url!)} className="text-link mt-3 inline-block">
+                  {p.houseProduct ? "Read the case study" : `Visit ${p.title}`}
+                </Link>
               </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      <section className="parallax-light parallax-light-section">
-        <div className="parallax-layer layer-light-dots" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20">
-          <div className="mb-10 max-w-2xl">
-            <h2 className="text-3xl font-bold text-[#0b1530]">What WEBSRC Delivers</h2>
-            <p className="mt-3 text-slate-700">
-              WEBSRC builds high-performance digital products, AI-powered web applications, Shopify stores,
-              automation workflows, mobile app experiences, and scalable backend systems designed for growth,
-              conversions, and long-term business impact.
-            </p>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { t: "AI Product Development", d: "AI-enabled web apps, SaaS MVPs, and intelligent feature delivery." },
-              { t: "Automation Systems", d: "n8n workflows, CRM integrations, and operations automation at scale." },
-              { t: "Mobile + Web Platforms", d: "React Native and Next.js products with shared architecture and fast iteration." },
-              { t: "Shopify Stores", d: "New Shopify builds, custom features, and migrations from platforms like Magento." },
-              { t: "White-Label Development", d: "Extra delivery capacity for agencies, working under your brand." },
-              { t: "Performance + Growth", d: "Reliable engineering, Core Web Vitals, analytics, and content systems for long-term growth." },
-            ].map((s) => (
-              <div key={s.t} className="rounded-2xl border border-slate-200 bg-white/80 p-6 backdrop-blur-sm">
-                <h3 className="mb-2 text-lg font-semibold text-[#0b1530]">{s.t}</h3>
-                <p className="text-sm text-slate-700">{s.d}</p>
-              </div>
+          <h3 className="heading-sm mt-24">More projects</h3>
+          <ul className="mt-6">
+            {others.map((p) => (
+              <li key={p.title} className="grid items-center gap-x-8 gap-y-2 border-t-2 border-ink py-5 sm:grid-cols-[minmax(0,1fr)_150px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_190px]">
+                <h4 className="text-xl font-bold [overflow-wrap:anywhere] sm:text-2xl">
+                  {p.url ? (
+                    <Link href={p.url} {...linkProps(p.url)} className="underline decoration-2 underline-offset-4 hover:decoration-signal">{p.title}</Link>
+                  ) : (
+                    p.title
+                  )}
+                </h4>
+                <p className="text-body sm:col-start-1 lg:col-start-2">{p.summary}</p>
+                <div className="shot hidden h-[100px] sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:block lg:col-start-3 lg:row-span-1">
+                  <Image src={p.image} alt={`${p.title} screenshot`} width={380} height={200} />
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="parallax-deep-section">
-        <div className="parallax-layer layer-grid" />
-        <div className="parallax-layer layer-glow-soft" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20">
-          <div className="rounded-2xl border border-cyan-300/20 bg-cyan-400/5 p-8">
-            <h2 className="text-2xl font-bold text-slate-900">From Medium</h2>
-            <p className="mt-2 text-sm text-slate-600">Thoughts on engineering, product and growth.</p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {(medium || []).slice(0, 3).map((p) => (
-                <a
-                  key={p.link}
-                  href={p.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:bg-slate-50"
-                >
-                  <div className="text-xs text-slate-400">{p.pubDate || ""}</div>
-                  <div className="mt-1 text-sm font-semibold text-slate-900">{p.title}</div>
+      <section className="band-cyan">
+        <div className="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div>
+            <h2 className="heading">What you can hand to us</h2>
+            <Link href="/services" className="text-link mt-6 inline-block">All services</Link>
+          </div>
+          <ul>
+            {services.map((s) => (
+              <li key={s.t} className="border-t-2 border-ink">
+                <Link href={s.href} className="group grid gap-x-8 gap-y-1 py-6 sm:grid-cols-2">
+                  <h3 className="heading-sm group-hover:underline group-hover:decoration-4 group-hover:underline-offset-4">{s.t}</h3>
+                  <p className="text-body">{s.d}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {medium.length > 0 && (
+        <section className="band">
+          <div className="wrap py-20">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 className="heading-sm">Written by Mohammed</h2>
+              <a href="https://medium.com/@mohammed.poolwala_1888" target="_blank" rel="noopener noreferrer" className="text-link">More on Medium</a>
+            </div>
+            <div className="mt-8 grid gap-8 md:grid-cols-3">
+              {medium.slice(0, 3).map((p) => (
+                <a key={p.link} href={p.link} target="_blank" rel="noopener noreferrer" className="cell group">
+                  <h3 className="group-hover:underline group-hover:underline-offset-4">{p.title}</h3>
+                  <p>{formatDate(p.pubDate)}</p>
                 </a>
               ))}
             </div>
-            <Link
-              href="https://medium.com/@mohammed.poolwala_1888"
-              target="_blank"
-              className="mt-6 inline-flex text-sm font-medium text-sky-700 hover:text-sky-700"
-            >
-              Follow Medium →
-            </Link>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="parallax-cta" id="audit">
-        <div className="parallax-layer layer-grid" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sky-700">Free audit</p>
-            <h2 className="mt-3 text-3xl font-black leading-tight text-slate-900 sm:text-5xl">
-              Start your free Lovable Cloud to Supabase audit
-            </h2>
-            <p className="mt-4 max-w-2xl text-slate-600">
-              Email plus optional app URL. We reply with lock-in risks, what has to move, and a scoped plan. Or chat now on WhatsApp.{" "}
-              <Link href="/migrate-lovable-cloud-to-supabase-for-free" className="font-semibold text-sky-800 hover:underline">
+      <section className="band-ink" id="audit">
+        <div className="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-2">
+          <div className="flex flex-col">
+            <h2 className="heading">Start your free Lovable Cloud to Supabase audit</h2>
+            <p className="mt-5 max-w-lg text-lg text-body">
+              Send your email and, if you like, your app URL. We reply with the lock-in risks, what has to move, and a scoped plan.
+            </p>
+            <p className="mb-8 mt-4">
+              <Link href="/migrate-lovable-cloud-to-supabase-for-free" className="text-link">
                 Can you migrate Lovable Cloud to Supabase for free?
               </Link>
             </p>
+            <div className="mt-auto"><WhatsAppAuditCard /></div>
           </div>
-          <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-            <WhatsAppAuditCard />
-            <MigrationForm
-              formSubject="Homepage Free Audit"
-              submitLabel="Get My Free Audit"
-              compact
-            />
-          </div>
+          <MigrationForm formSubject="Homepage Free Audit" submitLabel="Get my free audit" compact />
         </div>
       </section>
     </Layout>

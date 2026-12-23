@@ -9,14 +9,14 @@ export default function Document() {
       <Head >
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
       <link rel="icon" href="/favicon.ico" sizes="any" />
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
       <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
       <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
       <link rel="manifest" href="/site.webmanifest" />
-      <meta name="theme-color" content="#0b1f3a" />
+      <meta name="theme-color" content="#06224a" />
       <meta name="google-adsense-account" content="ca-pub-9979240102739736" />
       
    {/* {   <!-- Google tag (gtag.js) -->} */}
@@ -34,8 +34,6 @@ export default function Document() {
         
         <Main />
         <NextScript />
-        
-        <Script src="https://cdn.jsdelivr.net/gh/dixonandmoe/rellax@master/rellax.min.js" />
       </body>
     </Html>
   );

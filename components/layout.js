@@ -4,7 +4,7 @@ import WhatsAppFloat from './WhatsAppFloat';
 
 const Layout = ({ children }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#0b1f3a]">
+    <div className="flex min-h-screen flex-col bg-white">
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />

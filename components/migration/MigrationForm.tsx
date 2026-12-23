@@ -99,7 +99,7 @@ export default function MigrationForm({
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-[#b9d8e8] bg-[#e8f7fc] p-8 text-center" role="status">
+      <div className="sheet p-8 text-center" role="status">
         <CheckCircle2 className="mx-auto h-10 w-10 text-[#0b7ea4]" aria-hidden />
         <h3 className="mt-4 text-xl font-semibold text-[#0b1f3a]">Free audit requested</h3>
         <p className="mt-2 text-sm text-[#5b6b7c]">
@@ -121,7 +121,7 @@ export default function MigrationForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-4 rounded-2xl border border-[#d9e2ec] bg-white p-6 shadow-lg shadow-[#0b1f3a]/8 sm:p-8"
+      className="sheet space-y-5 p-6 sm:p-10"
       aria-label={`${formSubject} free audit form`}
     >
       {!compact ? (
@@ -142,7 +142,7 @@ export default function MigrationForm({
               aria-describedby={errors.name ? "mig-name-error" : undefined}
             />
             {errors.name && (
-              <p id="mig-name-error" className="mt-1 text-xs text-rose-600">
+              <p id="mig-name-error" className="mt-1 text-xs text-[#b3261e]">
                 {errors.name}
               </p>
             )}
@@ -164,7 +164,7 @@ export default function MigrationForm({
               aria-describedby={errors.email ? "mig-email-error" : undefined}
             />
             {errors.email && (
-              <p id="mig-email-error" className="mt-1 text-xs text-rose-600">
+              <p id="mig-email-error" className="mt-1 text-xs text-[#b3261e]">
                 {errors.email}
               </p>
             )}
@@ -188,7 +188,7 @@ export default function MigrationForm({
             aria-describedby={errors.email ? "mig-email-error" : undefined}
           />
           {errors.email && (
-            <p id="mig-email-error" className="mt-1 text-xs text-rose-600">
+            <p id="mig-email-error" className="mt-1 text-xs text-[#b3261e]">
               {errors.email}
             </p>
           )}
@@ -263,7 +263,7 @@ export default function MigrationForm({
       </div>
 
       {status === "error" && serverError && (
-        <p className="text-sm text-rose-600" role="alert">
+        <p className="text-sm text-[#b3261e]" role="alert">
           {serverError}
         </p>
       )}
@@ -278,7 +278,7 @@ export default function MigrationForm({
           submitLabel
         )}
       </button>
-      <p className="text-xs text-[#5b6b7c]">
+      <p className="text-sm text-body">
         Free. No spam. We typically reply within 24 hours. NDAs available on request.
       </p>
     </form>
@@ -297,15 +297,14 @@ export function WhatsAppAuditCard({
       href={getWhatsAppHref(AUDIT_WHATSAPP_MESSAGE)}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex h-full flex-col rounded-2xl border border-[#25D366]/40 bg-[#f0fdf4] p-6 transition-transform hover:-translate-y-0.5 hover:shadow-md"
+      className="group block border-t-2 border-ink pt-5"
     >
-      <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#15803d]">
-        <MessageCircle className="h-4 w-4" aria-hidden />
-        Instant
-      </span>
-      <h3 className="mt-3 text-xl font-semibold text-[#0b1f3a]">{title}</h3>
-      <p className="mt-2 flex-1 text-sm leading-6 text-[#5b6b7c]">{body}</p>
-      <span className="mt-5 inline-flex text-sm font-bold text-[#15803d]">Open WhatsApp →</span>
+      <h3 className="flex items-center gap-3 text-xl font-bold">
+        <MessageCircle className="h-6 w-6 text-link" aria-hidden />
+        {title}
+      </h3>
+      <p className="mt-2 max-w-lg text-body">{body}</p>
+      <span className="text-link mt-3 inline-block">Open WhatsApp</span>
     </a>
   );
 }
