@@ -27,6 +27,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 
   const isBookingIntent = /book appointment|appointment|cal\.com/i.test(mailSubject);
 
+  let saved = false;
   try {
     await saveLead({
       source: isBookingIntent ? 'booking-request' : 'contact',
@@ -41,10 +42,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
         referer: req.headers.referer || null,
       },
     });
+    saved = true;
   } catch (error) {
+    // Still try the email, so the message is not lost when the database is down
     console.error('Lead DB save error:', error);
-    return res.status(500).json({ ok: false, error: 'Failed to save submission' });
   }
+
+  const emailFailed = () =>
+    saved
+      ? res.status(200).json({ ok: true, emailSent: false })
+      : res.status(500).json({ ok: false, error: 'Failed to send. Please email info@websrc.uk.' });
 
   try {
     const host = cleanEnv(process.env.SMTP_HOST);
@@ -55,7 +62,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 
     if (!host || !user || !pass) {
       console.warn('Mailer not configured; lead saved to DB only');
-      return res.status(200).json({ ok: true, emailSent: false });
+      return emailFailed();
     }
 
     const isGmail = /gmail\.com$/i.test(host) || /gmail\.com$/i.test(user);
@@ -85,17 +92,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
     return res.status(200).json({ ok: true, emailSent: true });
   } catch (error: unknown) {
     console.error('Contact form email error:', error);
-
-    const code =
-      typeof error === 'object' && error && 'code' in error
-        ? String((error as { code?: string }).code)
-        : '';
-
-    if (code === 'EAUTH') {
-      // Lead already stored; still report mailer issue clearly
-      return res.status(200).json({ ok: true, emailSent: false });
-    }
-
-    return res.status(200).json({ ok: true, emailSent: false });
+    return emailFailed();
   }
 }

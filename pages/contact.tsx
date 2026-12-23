@@ -1,28 +1,26 @@
+import { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '@/components/layout';
 
 export default function ContactPage() {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget as HTMLFormElement;
-    const formData = new FormData(form);
-    const body = Object.fromEntries(formData.entries());
+    const form = e.currentTarget;
+    setStatus('sending');
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
+        body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
       });
-      if (!res.ok) {
-        const data = await res.json();
-        alert(data.error || 'Failed to send');
-        return;
-      }
-      alert('Message sent successfully.');
+      if (!res.ok) throw new Error('Request failed');
+      setStatus('sent');
       form.reset();
-    } catch (err) {
-      alert('Network error. Please try again.');
+    } catch {
+      setStatus('error');
     }
   }
 
@@ -77,7 +75,15 @@ export default function ContactPage() {
               <label htmlFor="message" className="block font-semibold">Message</label>
               <textarea id="message" name="message" rows={5} required className="field-light mt-1" placeholder="Tell us about your project" />
             </div>
-            <button type="submit" className="btn-primary">Send message</button>
+            <button type="submit" className="btn-primary" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending...' : 'Send message'}
+            </button>
+            {status === 'sent' && <p role="status" className="font-semibold">Thanks, we have your message and will reply by email.</p>}
+            {status === 'error' && (
+              <p role="alert" className="font-semibold text-[#b3261e]">
+                Your message was not sent. Please try again, or email info@websrc.uk.
+              </p>
+            )}
           </form>
         </div>
       </section>
