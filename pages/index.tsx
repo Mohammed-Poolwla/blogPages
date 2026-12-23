@@ -11,7 +11,8 @@ type MediumPost = { title: string; link: string; pubDate?: string };
 type Project = {
   title: string;
   image: string;
-  url: string;
+  /** Leave out when the client site is no longer online. */
+  url?: string;
   summary: string;
   tags: Array<"Web" | "Mobile" | "Performance" | "Design" | "AI" | "Shopify">;
   houseProduct?: boolean;
@@ -76,6 +77,24 @@ const projectsData: ReadonlyArray<Project> = [
     url: "https://sunstone-website-chi.vercel.app",
     summary: "Next.js + Supabase build for ASC Sunstone's PCB manufacturing site.",
     tags: ["Web"],
+  },
+  {
+    title: "hyvv.io",
+    image: "/landing-images/hyvv-io.png",
+    summary: "Marketing site and CMS integration with editorial workflow.",
+    tags: ["Web"],
+  },
+  {
+    title: "butterflye.io",
+    image: "/landing-images/butterflye-io.png",
+    summary: "Design system and frontend component library.",
+    tags: ["Web", "Design"],
+  },
+  {
+    title: "shidosha.io",
+    image: "/landing-images/shidosha-io.png",
+    summary: "Website for a platform that connects people with expert guidance.",
+    tags: ["Web", "Design"],
   },
 ] as const;
 
@@ -325,15 +344,19 @@ const HomePage = ({ medium }: { medium: MediumPost[] }) => {
                       Stack: Next.js · Postgres · self-hosted Supabase · React Native (Android + iOS) · SEO-ready
                     </p>
                   )}
-                  <Link
-                    href={p.url}
-                    {...(p.url.startsWith("http")
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    className="mt-4 inline-flex text-sm font-medium text-sky-700 transition-colors hover:text-sky-800"
-                  >
-                    {p.houseProduct ? "View case study →" : "Open project →"}
-                  </Link>
+                  {p.url ? (
+                    <Link
+                      href={p.url}
+                      {...(p.url.startsWith("http")
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className="mt-4 inline-flex text-sm font-medium text-sky-700 transition-colors hover:text-sky-800"
+                    >
+                      {p.houseProduct ? "View case study →" : "Open project →"}
+                    </Link>
+                  ) : (
+                    <p className="mt-4 text-sm text-slate-500">Client project</p>
+                  )}
                 </div>
               </article>
             ))}
