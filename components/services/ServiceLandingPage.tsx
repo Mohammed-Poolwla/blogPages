@@ -82,6 +82,12 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
           "https://www.linkedin.com/in/mohammed-poolwala-41621896/",
           "https://github.com/Mohammed-Poolwla",
         ],
+        founder: {
+          "@type": "Person",
+          name: "Mohammed Poolwala",
+          jobTitle: "Forward Deployed AI Engineering",
+          url: `${SITE_URL}/about`,
+        },
         serviceType: config.schemaServiceType,
         email: "info@websrc.uk",
         priceRange: "$$",
@@ -164,7 +170,7 @@ export default function ServiceLandingPage({ config }: { config: ServicePageConf
         <title>{config.title}</title>
         <meta name="description" content={config.description} />
         <meta name="keywords" content={config.keywords} />
-        <meta name="author" content="WEBSRC" />
+        <meta name="author" content="Mohammed Poolwala" />
         <meta
           name="robots"
           content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"

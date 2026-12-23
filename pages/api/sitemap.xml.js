@@ -23,7 +23,7 @@ const SERVICE_PATHS = [
 ];
 
 export default async function handler(req, res) {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://websrc.uk";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.websrc.uk";
 
   const staticUrls = [
     { loc: `${baseUrl}/`, priority: "1.0" },

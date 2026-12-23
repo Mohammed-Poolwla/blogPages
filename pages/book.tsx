@@ -5,10 +5,10 @@ import CalBookingEmbed from "@/components/booking/CalBookingEmbed";
 import { CalendarDays, Clock, Shield, Video } from "lucide-react";
 
 export default function BookAppointmentPage() {
-  const pageUrl = "https://websrc.uk/book";
+  const pageUrl = "https://www.websrc.uk/book";
   const title = "Book Appointment | WEBSRC";
   const description =
-    "Book a free consultation with WEBSRC. Schedule a call for Lovable to Supabase migrations, Supabase audits, consulting, or AI MVP production work.";
+    "Book a free consultation with WEBSRC. Schedule a call for Lovable to Supabase migrations, Supabase audits, consulting, AI apps, automation, or AI MVP production work.";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -19,7 +19,7 @@ export default function BookAppointmentPage() {
     mainEntity: {
       "@type": "ProfessionalService",
       name: "WEBSRC",
-      url: "https://websrc.uk",
+      url: "https://www.websrc.uk",
       email: "info@websrc.uk",
     },
   };
@@ -53,7 +53,7 @@ export default function BookAppointmentPage() {
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
                 Pick a live slot on the calendar. 30-minute calls for migration assessments, Supabase
-                audits, consulting, and AI MVP launch planning.
+                audits, consulting, AI apps, automation, and AI MVP launch planning.
               </p>
 
               <ul className="mt-8 space-y-3 text-sm text-slate-600">

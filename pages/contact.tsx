@@ -30,7 +30,19 @@ export default function ContactPage() {
     <Layout>
       <Head>
         <title>Contact - WEBSRC</title>
-        <meta name="description" content="Contact WEBSRC for web development, Supabase migrations, or book a consultation appointment." />
+        <meta
+          name="description"
+          content="Contact WEBSRC for Lovable to Supabase migrations, AI apps, automation, product engineering, or book a consultation."
+        />
+        <meta name="author" content="Mohammed Poolwala" />
+        <link rel="canonical" href="https://www.websrc.uk/contact" />
+        <meta property="og:title" content="Contact - WEBSRC" />
+        <meta
+          property="og:description"
+          content="Contact WEBSRC for Lovable to Supabase migrations, AI apps, automation, product engineering, or book a consultation."
+        />
+        <meta property="og:url" content="https://www.websrc.uk/contact" />
+        <meta property="og:type" content="website" />
       </Head>
       <section className="parallax-hero">
         <div className="parallax-layer layer-grid" />
@@ -56,15 +68,15 @@ export default function ContactPage() {
           <form className="mt-8 space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-lg shadow-sky-900/5" onSubmit={handleSubmit}>
             <div>
               <label htmlFor="name" className="block text-sm font-medium text-slate-700">Name</label>
-              <input id="name" name="name" type="text" className="field-light mt-1" placeholder="Your name" />
+              <input id="name" name="name" type="text" autoComplete="name" required className="field-light mt-1" placeholder="Your name" />
             </div>
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-slate-700">Email</label>
-              <input id="email" name="email" type="email" className="field-light mt-1" placeholder="you@company.com" />
+              <input id="email" name="email" type="email" autoComplete="email" required className="field-light mt-1" placeholder="you@company.com" />
             </div>
             <div>
               <label htmlFor="message" className="block text-sm font-medium text-slate-700">Message</label>
-              <textarea id="message" name="message" rows={5} className="field-light mt-1" placeholder="Tell us about your project" />
+              <textarea id="message" name="message" rows={5} required className="field-light mt-1" placeholder="Tell us about your project" />
             </div>
             <button type="submit" className="btn-primary">Send message</button>
           </form>

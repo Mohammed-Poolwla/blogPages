@@ -5,13 +5,8 @@ const nextConfig = {
   env: {
     DEV_ENV: process.env.DEV_ENV,
   },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'image.thum.io',
-      },
-    ],
+  async rewrites() {
+    return [{ source: '/sitemap.xml', destination: '/api/sitemap.xml' }];
   },
 };
 

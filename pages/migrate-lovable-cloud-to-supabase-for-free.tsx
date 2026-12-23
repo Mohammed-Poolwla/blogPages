@@ -3,7 +3,7 @@ import Link from "next/link";
 import Layout from "@/components/layout";
 import MigrationForm, { WhatsAppAuditCard } from "@/components/migration/MigrationForm";
 
-const PAGE_URL = "https://websrc.uk/migrate-lovable-cloud-to-supabase-for-free";
+const PAGE_URL = "https://www.websrc.uk/migrate-lovable-cloud-to-supabase-for-free";
 const TITLE = "Can You Migrate Lovable Cloud to Supabase for Free? (2026) | WEBSRC";
 const DESCRIPTION =
   "Honest answer: Lovable Cloud to Supabase migration tools can be free, but DIY usually costs 27–59 engineering hours. Compare free DIY vs WEBSRC migration from $399. Free audit.";
@@ -18,8 +18,8 @@ export default function MigrateLovableCloudForFreePage() {
         description: DESCRIPTION,
         datePublished: "2026-08-19",
         dateModified: "2026-08-19",
-        author: { "@type": "Organization", name: "WEBSRC", url: "https://websrc.uk" },
-        publisher: { "@type": "Organization", name: "WEBSRC", url: "https://websrc.uk" },
+        author: { "@type": "Organization", name: "WEBSRC", url: "https://www.websrc.uk" },
+        publisher: { "@type": "Organization", name: "WEBSRC", url: "https://www.websrc.uk" },
         mainEntityOfPage: PAGE_URL,
         keywords: [
           "migrate lovable cloud to supabase for free",

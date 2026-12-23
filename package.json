@@ -6,9 +6,9 @@
     "node": "26.x"
   },
   "scripts": {
-    "dev": "node init && next dev",
-    "build": "node init && next build",
-    "start": "node init && next start",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "lint": "next lint",
     "db:leads": "node scripts/ensureLeadsTable.js"
   },
@@ -22,7 +22,7 @@
     "framer-motion": "^12.42.2",
     "lucide-react": "^1.27.0",
     "mysql2": "^3.11.3",
-    "next": "15.0.7",
+    "next": "^15.5.31",
     "nodemailer": "^7.0.6",
     "react": "^18",
     "react-dom": "^18"

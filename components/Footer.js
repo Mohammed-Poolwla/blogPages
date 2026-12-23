@@ -33,7 +33,7 @@ const Footer = () => {
               />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">
-              Lovable to Supabase migration, audits, and production hardening for founders who need to own their backend.
+              Lovable to Supabase migration, AI apps, automation, audits, and production hardening for founders who need to own their backend.
             </p>
             <Link href="/contact" className="btn-primary mt-5 !bg-[#00b4d8] !px-4 !py-2 text-sm hover:!bg-[#12c4e6]">
               Talk to Our Experts
@@ -86,7 +86,7 @@ const Footer = () => {
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6">
           <p className="text-xs text-slate-500">© {new Date().getFullYear()} WEBSRC. All rights reserved.</p>
           <p className="text-xs text-slate-500">
-            Built by <Link href="https://websrc.uk" className="transition-colors hover:text-white">WEBSRC</Link>
+            Built by <Link href="https://www.websrc.uk" className="transition-colors hover:text-white">WEBSRC</Link>
           </p>
         </div>
       </div>

@@ -10,6 +10,8 @@ import {
   CpuChipIcon,
   BoltIcon,
   CircleStackIcon,
+  ShoppingBagIcon,
+  UserGroupIcon,
 } from '@heroicons/react/24/outline';
 
 const services = [
@@ -29,13 +31,23 @@ const services = [
     icon: DevicePhoneMobileIcon,
   },
   {
+    title: 'Shopify Stores',
+    description: 'New Shopify builds, custom features, and migrations from platforms like Magento.',
+    icon: ShoppingBagIcon,
+  },
+  {
+    title: 'White-Label Development',
+    description: 'Extra delivery capacity for agencies. We build under your brand and your process.',
+    icon: UserGroupIcon,
+  },
+  {
     title: 'n8n Automation Systems',
     description: 'Business workflow automation with CRM integrations, AI agent routing, and webhook orchestration.',
     icon: BoltIcon,
   },
   {
     title: 'Backend & API Engineering',
-    description: 'Supabase/Node/Laravel backends, secure auth, API integrations, and real-time data flows.',
+    description: 'Supabase, Node, and Laravel backends, secure auth, API integrations, and real-time data flows.',
     icon: ServerStackIcon,
   },
   {
@@ -62,6 +74,25 @@ export default function ServicesPage() {
         <title>Services | Lovable to Supabase Migration &amp; Product Engineering | WEBSRC</title>
         <meta
           name="description"
+          content="WEBSRC services: Lovable to Supabase migration, AI web apps, React/Next.js, React Native, n8n automations, and production product delivery. Led by Mohammed Poolwala."
+        />
+        <meta
+          name="keywords"
+          content="WEBSRC services, Lovable to Supabase, AI web apps, React Native, n8n automation, Supabase migration, product engineering"
+        />
+        <meta name="author" content="Mohammed Poolwala" />
+        <link rel="canonical" href="https://www.websrc.uk/services" />
+        <meta property="og:title" content="Services | Lovable to Supabase Migration & Product Engineering | WEBSRC" />
+        <meta
+          property="og:description"
+          content="WEBSRC services: Lovable to Supabase migration, AI web apps, React/Next.js, React Native, n8n automations, and production product delivery."
+        />
+        <meta property="og:url" content="https://www.websrc.uk/services" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Services | Lovable to Supabase Migration & Product Engineering | WEBSRC" />
+        <meta
+          name="twitter:description"
           content="WEBSRC services: Lovable to Supabase migration, AI web apps, React/Next.js, React Native, n8n automations, and production product delivery."
         />
       </Head>
@@ -72,7 +103,7 @@ export default function ServicesPage() {
           <p className="text-xs uppercase tracking-[0.28em] text-sky-700">What WEBSRC Delivers</p>
           <h1 className="mt-2 text-4xl font-black uppercase tracking-[0.08em] text-slate-900 sm:text-5xl">Services</h1>
           <p className="mt-4 max-w-3xl text-slate-600">
-            I help startups, agencies, and enterprise teams ship AI-powered products and workflow automation in weeks,
+            We help startups, agencies, and enterprise teams ship AI-powered products and workflow automation in weeks,
             not months. You get full-stack execution, daily communication, and production-ready delivery.
           </p>
 
@@ -171,7 +202,7 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-5">
             {services.map((service) => {
               const Icon = service.icon;
               return (

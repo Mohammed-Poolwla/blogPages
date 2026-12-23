@@ -1,6 +1,0 @@
-"use strict";(()=>{var e={};e.id=220,e.ids=[220],e.modules={5583:(e,r,a)=>{a.r(r),a.d(r,{default:()=>d});var s=a(8732),t=a(883),n=a(8133),i=a.n(n);function d(){return(0,s.jsxs)(t.Html,{lang:"en",children:[(0,s.jsxs)(t.Head,{children:[(0,s.jsx)("meta",{name:"google-adsense-account",content:"ca-pub-9979240102739736"}),(0,s.jsx)(i(),{async:!0,src:"https://www.googletagmanager.com/gtag/js?id=G-BTFC14534W"}),(0,s.jsx)(i(),{id:"google-analytics",children:`
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-BTFC14534W');
-  `})]}),(0,s.jsxs)("body",{className:"antialiased",children:[(0,s.jsx)(t.Main,{}),(0,s.jsx)(t.NextScript,{}),(0,s.jsx)(i(),{src:"https://cdn.jsdelivr.net/gh/dixonandmoe/rellax@master/rellax.min.js"})]})]})}},361:e=>{e.exports=require("next/dist/compiled/next-server/pages.runtime.prod.js")},2015:e=>{e.exports=require("react")},2326:e=>{e.exports=require("react-dom")},8732:e=>{e.exports=require("react/jsx-runtime")},3873:e=>{e.exports=require("path")}};var r=require("../webpack-runtime.js");r.C(e);var a=e=>r(r.s=e),s=r.X(0,[111],()=>a(5583));module.exports=s})();

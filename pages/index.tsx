@@ -13,7 +13,7 @@ type Project = {
   image: string;
   url: string;
   summary: string;
-  tags: Array<"Web" | "Mobile" | "Content" | "Performance" | "Design" | "AI">;
+  tags: Array<"Web" | "Mobile" | "Performance" | "Design" | "AI" | "Shopify">;
   houseProduct?: boolean;
 };
 
@@ -50,36 +50,29 @@ const projectsData: ReadonlyArray<Project> = [
     tags: ["Web", "Performance"],
   },
   {
-    title: "hyvv.io",
-    image: "/landing-images/hyvv-io.png",
-    url: "https://hyvv.io",
-    summary: "Marketing site and CMS integration with editorial workflow.",
-    tags: ["Web", "Content"],
+    title: "ferjeappen.no",
+    image: "/landing-images/ferjeappen-no.webp",
+    url: "https://www.ferjeappen.no",
+    summary: "Ferry trip registration and payment app for business customers and members in Norway, built with Next.js and Supabase.",
+    tags: ["Web"],
   },
   {
-    title: "butterflye.io",
-    image: "/landing-images/butterflye-io.png",
-    url: "https://butterflye.io",
-    summary: "Design system and frontend component library.",
-    tags: ["Web", "Design"],
-  },
-  {
-    title: "shidosha.io",
-    image: "/landing-images/shidosha-io.png",
-    url: "https://shidosha.io",
-    summary: "Personal site and brand presence with modern UI.",
-    tags: ["Web", "Design"],
+    title: "mypure.co.uk",
+    image: "/landing-images/mypure-co-uk.webp",
+    url: "https://www.mypure.co.uk",
+    summary: "Magento to Shopify migration for a UK natural beauty store with 5,000+ products. Delivered with Wow Group.",
+    tags: ["Web", "Shopify"],
   },
   {
     title: "owliver.ai",
-    image: "https://image.thum.io/get/width/1600/https://owliver.ai",
-    url: "https://owliver.ai",
-    summary: "AI-focused project work and integrations.",
-    tags: ["Web", "AI"],
+    image: "/landing-images/owliver-ai.webp",
+    url: "https://www.owliver.ai",
+    summary: "AI self-study platform that turns course materials into a workspace to learn and practise.",
+    tags: ["Web", "Mobile", "AI"],
   },
   {
-    title: "sunstone-website-chi.vercel.app",
-    image: "https://image.thum.io/get/width/1600/https://sunstone-website-chi.vercel.app",
+    title: "ASC Sunstone",
+    image: "/landing-images/asc-sunstone.webp",
     url: "https://sunstone-website-chi.vercel.app",
     summary: "Next.js + Supabase build for ASC Sunstone's PCB manufacturing site.",
     tags: ["Web"],
@@ -87,12 +80,12 @@ const projectsData: ReadonlyArray<Project> = [
 ] as const;
 
 const HomePage = ({ medium }: { medium: MediumPost[] }) => {
-  const siteUrl = "https://websrc.uk";
+  const siteUrl = "https://www.websrc.uk";
   const homeTitle = "WEBSRC | Lovable to Supabase Migration, AI Apps, and Automation";
   const homeDescription =
-    "WEBSRC migrates Lovable Cloud to Supabase, then builds production AI apps and automation. Own your backend: database, auth, storage, and RLS. Free migration audit.";
+    "WEBSRC migrates Lovable Cloud to Supabase, then builds production AI apps and automation. Led by Mohammed Poolwala (Forward Deployed AI Engineering). Own your backend: database, auth, storage, and RLS. Free migration audit.";
   const ogImage = `${siteUrl}/landing-images/crayoneditor-com.png`;
-  const filters = ["All", "Web", "Mobile", "Content", "Performance", "Design", "AI"] as const;
+  const filters = ["All", "Web", "Mobile", "Performance", "Design", "AI", "Shopify"] as const;
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
 
   const filteredProjects = useMemo(() => {
@@ -105,8 +98,8 @@ const HomePage = ({ medium }: { medium: MediumPost[] }) => {
       <Head>
         <title>{homeTitle}</title>
         <meta name="description" content={homeDescription} />
-        <meta name="keywords" content="WEBSRC, lovable to supabase, lovable to supabase migration, migrate lovable cloud to supabase, lovable backend migration, supabase developer, AI web apps, n8n automation, React Next.js agency" />
-        <meta name="author" content="WEBSRC" />
+        <meta name="keywords" content="WEBSRC, lovable to supabase, lovable to supabase migration, migrate lovable cloud to supabase, lovable backend migration, supabase developer, AI web apps, n8n automation, React Next.js agency, Forward Deployed AI Engineering, Mohammed Poolwala" />
+        <meta name="author" content="Mohammed Poolwala" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="theme-color" content="#f8fbff" />
         <link rel="canonical" href={siteUrl} />
@@ -152,6 +145,12 @@ const HomePage = ({ medium }: { medium: MediumPost[] }) => {
                 "https://github.com/Mohammed-Poolwla",
               ],
               areaServed: "Worldwide",
+              founder: {
+                "@type": "Person",
+                name: "Mohammed Poolwala",
+                jobTitle: "Forward Deployed AI Engineering",
+                url: "https://www.websrc.uk/about",
+              },
               serviceType: [
                 "Lovable to Supabase migration",
                 "Lovable Cloud to Supabase migration",
@@ -159,6 +158,8 @@ const HomePage = ({ medium }: { medium: MediumPost[] }) => {
                 "n8n workflow automation",
                 "React and Next.js engineering",
                 "Mobile app development",
+                "Shopify development and migration",
+                "White-label development for agencies",
               ],
             }),
           }}
@@ -185,8 +186,8 @@ const HomePage = ({ medium }: { medium: MediumPost[] }) => {
               </h1>
               <p className="mt-7 max-w-xl text-base text-slate-600 sm:text-lg">
                 Lovable to Supabase specialists for founders who need to own their backend.
-                We also ship high-performance web apps and automation with engineering you can
-                scale.
+                We also build web and mobile apps, Shopify stores, and AI automation, and work as a
+                white-label development team for agencies.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {["A/B Tested", "Core Web Vitals", "AI-Assisted", "System Design"].map((item) => (
@@ -208,11 +209,11 @@ const HomePage = ({ medium }: { medium: MediumPost[] }) => {
               </div>
               <div className="mt-10 grid max-w-xl grid-cols-3 gap-3 text-center text-sm">
                 <div className="glass-tile py-3">
-                  <div className="text-lg font-semibold text-slate-900">10+</div>
+                  <div className="text-lg font-semibold text-slate-900">15+</div>
                   <div className="text-slate-600">Launches</div>
                 </div>
                 <div className="glass-tile py-3">
-                  <div className="text-lg font-semibold text-slate-900">5+</div>
+                  <div className="text-lg font-semibold text-slate-900">13+</div>
                   <div className="text-slate-600">Years</div>
                 </div>
                 <div className="glass-tile py-3">
@@ -233,9 +234,9 @@ const HomePage = ({ medium }: { medium: MediumPost[] }) => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <p className="mb-1 text-xs uppercase tracking-[0.2em] text-sky-200">House Product</p>
-                  <h3 className="text-2xl font-semibold text-white">crayoneditor.com</h3>
-                  <p className="text-sm text-slate-200">
+                  <p className="mb-1 text-xs uppercase tracking-[0.2em] !text-sky-200">House Product</p>
+                  <h3 className="text-2xl font-semibold text-[#ffffff]">crayoneditor.com</h3>
+                  <p className="text-sm text-[#e2e8f0]">
                     Lovable → self-hosted Supabase · Next.js · React Native · live users
                   </p>
                 </div>
@@ -254,7 +255,7 @@ const HomePage = ({ medium }: { medium: MediumPost[] }) => {
           </div>
           <div className="glass-tile p-6">
             <div className="mb-2 text-3xl font-black text-sky-700">02</div>
-            <p className="text-sm text-slate-600">Parallax visual systems to guide user attention through story.</p>
+            <p className="text-sm text-slate-600">Clear, focused design that guides visitors to the next step.</p>
           </div>
           <div className="glass-tile p-6">
             <div className="mb-2 text-3xl font-black text-sky-700">03</div>
@@ -346,16 +347,18 @@ const HomePage = ({ medium }: { medium: MediumPost[] }) => {
           <div className="mb-10 max-w-2xl">
             <h2 className="text-3xl font-bold text-[#0b1530]">What WEBSRC Delivers</h2>
             <p className="mt-3 text-slate-700">
-              WEBSRC builds high-performance digital products, AI-powered web applications, automation
-              workflows, mobile app experiences, and scalable backend systems designed for growth,
+              WEBSRC builds high-performance digital products, AI-powered web applications, Shopify stores,
+              automation workflows, mobile app experiences, and scalable backend systems designed for growth,
               conversions, and long-term business impact.
             </p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { t: "AI Product Development", d: "AI-enabled web apps, SaaS MVPs, and intelligent feature delivery." },
               { t: "Automation Systems", d: "n8n workflows, CRM integrations, and operations automation at scale." },
               { t: "Mobile + Web Platforms", d: "React Native and Next.js products with shared architecture and fast iteration." },
+              { t: "Shopify Stores", d: "New Shopify builds, custom features, and migrations from platforms like Magento." },
+              { t: "White-Label Development", d: "Extra delivery capacity for agencies, working under your brand." },
               { t: "Performance + Growth", d: "Reliable engineering, Core Web Vitals, analytics, and content systems for long-term growth." },
             ].map((s) => (
               <div key={s.t} className="rounded-2xl border border-slate-200 bg-white/80 p-6 backdrop-blur-sm">

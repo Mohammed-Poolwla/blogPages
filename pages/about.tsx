@@ -7,18 +7,48 @@ export default function AboutPage() {
   return (
     <Layout>
       <Head>
-        <title>About WEBSRC</title>
+        <title>About Mohammed Poolwala | WEBSRC</title>
         <meta
           name="description"
-          content="Meet the founder of WEBSRC. We deliver Lovable to Supabase migration, AI web apps, automation, and production-ready product engineering."
+          content="Mohammed Poolwala is co-founder of WEBSRC and works in Forward Deployed AI Engineering. WEBSRC also delivers Lovable to Supabase migration, AI web apps, automation, and product engineering."
         />
+        <meta
+          name="keywords"
+          content="Mohammed Poolwala, Forward Deployed AI Engineering, WEBSRC, Lovable to Supabase, AI web apps, n8n automation, Supabase migration"
+        />
+        <meta name="author" content="Mohammed Poolwala" />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://www.websrc.uk/about" />
+        <meta property="og:type" content="profile" />
+        <meta property="og:title" content="About Mohammed Poolwala | WEBSRC" />
+        <meta
+          property="og:description"
+          content="Co-founder of WEBSRC. Forward Deployed AI Engineering, plus Lovable to Supabase migration, AI apps, automation, and production engineering."
+        />
+        <meta property="og:url" content="https://www.websrc.uk/about" />
+        <meta property="og:image" content="https://www.websrc.uk/images/founder-websrc.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="About Mohammed Poolwala | WEBSRC" />
+        <meta
+          name="twitter:description"
+          content="Co-founder of WEBSRC. Forward Deployed AI Engineering, plus Lovable to Supabase migration, AI apps, automation, and production engineering."
+        />
+        <meta name="twitter:image" content="https://www.websrc.uk/images/founder-websrc.png" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Person",
-            name: "WEBSRC",
-            jobTitle: "Founder and Full-stack Engineer",
-            url: "https://websrc.uk/about",
+            name: "Mohammed Poolwala",
+            jobTitle: "Forward Deployed AI Engineering",
+            description:
+              "Co-founder of WEBSRC. Works in Forward Deployed AI Engineering and also delivers Lovable to Supabase migration, AI web apps, automation, and production product engineering.",
+            url: "https://www.websrc.uk/about",
+            image: "https://www.websrc.uk/images/founder-websrc.png",
+            worksFor: {
+              "@type": "Organization",
+              name: "WEBSRC",
+              url: "https://www.websrc.uk",
+            },
             sameAs: [
               "https://www.linkedin.com/in/mohammed-poolwala-41621896/",
               "https://www.upwork.com/freelancers/~0127aaf7f87ebb7377",
@@ -36,7 +66,7 @@ export default function AboutPage() {
             <div className="glass-panel overflow-hidden">
               <Image
                 src="/images/founder-websrc.png"
-                alt="Founder of WEBSRC"
+                alt="Mohammed Poolwala, co-founder of WEBSRC"
                 width={680}
                 height={680}
                 className="h-full w-full object-cover"
@@ -49,12 +79,13 @@ export default function AboutPage() {
                 Engineering with empathy
               </h1>
               <p className="mt-5 max-w-3xl text-base text-slate-600 sm:text-lg">
-                I am Mohammed Poolwala, founder of WEBSRC. We help founders and teams own their backend,
+                I am Mohammed Poolwala, co-founder of WEBSRC. We help founders and teams own their backend,
                 ship production AI apps, and harden MVPs with practical full-stack engineering.
               </p>
               <p className="mt-3 max-w-3xl text-sm text-slate-600">
-                12+ years in software engineering, currently working as a Senior Consultant while helping
-                startups and teams ship better products with modern frontend and full-stack systems.
+                13+ years in software engineering. Currently working in Forward Deployed AI Engineering,
+                and through WEBSRC I also run Lovable to Supabase migrations, AI product builds,
+                automation systems, and full-stack delivery for startups and teams.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/contact" className="btn-primary">Start a project</Link>
@@ -114,12 +145,12 @@ export default function AboutPage() {
                   <p className="text-sm text-slate-700">+35% Lighthouse performance with cleaner UX and faster authoring workflow.</p>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white/90 p-4">
-                  <h3 className="text-lg font-semibold text-[#0b1530]">hyvv.io</h3>
-                  <p className="text-sm text-slate-700">Structured CMS setup for editorial scale and faster content publishing.</p>
+                  <h3 className="text-lg font-semibold text-[#0b1530]">newmedimmediatecare.com</h3>
+                  <p className="text-sm text-slate-700">Website with online booking for a three-clinic urgent care group.</p>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white/90 p-4">
-                  <h3 className="text-lg font-semibold text-[#0b1530]">butterflye.io</h3>
-                  <p className="text-sm text-slate-700">Reusable component system that improved consistency and speed of release.</p>
+                  <h3 className="text-lg font-semibold text-[#0b1530]">mypure.co.uk</h3>
+                  <p className="text-sm text-slate-700">Magento to Shopify move for a UK beauty store with 5,000+ products, delivered with Wow Group.</p>
                 </div>
               </div>
             </div>
@@ -131,8 +162,8 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-6 py-16">
           <h2 className="text-2xl font-bold text-slate-900">Client Reviews on Upwork</h2>
           <p className="mt-3 max-w-3xl text-slate-600">
-            I help startups, agencies, and enterprise teams ship AI-powered apps and automation
-            systems in weeks, not months. My stack includes React, React Native, Supabase, Lovable,
+            We help startups, agencies, and enterprise teams ship AI-powered apps and automation
+            systems in weeks, not months. Our stack includes React, React Native, Supabase, Lovable,
             n8n, and practical AI integrations.
           </p>
 

@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import type { ServiceCard } from "./types";
 
-export const SITE_URL = "https://websrc.uk";
+export const SITE_URL = "https://www.websrc.uk";
 
 export const defaultMigrateCards: ServiceCard[] = [
   {

@@ -5,7 +5,7 @@ import Layout from "@/components/layout";
 import FaqAccordion from "@/components/migration/FaqAccordion";
 import MigrationForm, { WhatsAppAuditCard } from "@/components/migration/MigrationForm";
 
-const SITE_URL = "https://websrc.uk";
+const SITE_URL = "https://www.websrc.uk";
 const PAGE_URL = `${SITE_URL}/crayon-editor`;
 const PRODUCT_URL = "https://crayoneditor.com/";
 const TITLE = "Crayon Editor Case Study | Lovable to Self-Hosted Supabase | WEBSRC";
